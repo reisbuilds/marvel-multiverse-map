@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marvel movie multiverse map</title>
+<meta name="claude:search" content="A pannable map of every theatrical Marvel movie placed on the universe it happens in, drawn like a modern transit map with coloured lines and interchange stations. Tap a stop for its details, track a hero across universes, search, or play the releases by year. Also called an MCU timeline or Marvel multiverse chart.">
+<meta name="description" content="Every theatrical Marvel movie, mapped to the universe it happens in. An unofficial fan map.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%23e0252b' stroke-width='9'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff' stroke='%2314161a' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1116);--band:light-dark(#f5f5f4,#141820);--card:light-dark(#fff,#1b2029);--fill:light-dark(#f0f0ee,#272d38);--line:light-dark(#dededb,#343b48);
+--ink:light-dark(#14161a,#f3f4f6);--mute:light-dark(#5b6068,#a7aeba);--on:light-dark(#fff,#0e1116);--shadow:0 1px 2px rgba(0,0,0,.1),0 10px 32px rgba(0,0,0,.16);
+/* Universe lines */
+--main:light-dark(#e0252b,#ff5a5c);--xm:light-dark(#f5b800,#ffcb2e);--ff:light-dark(#1273d4,#58a9ff);--ssu:light-dark(#4a5560,#9aa7b5);--webb:light-dark(#007f8c,#2fc1cf);--raimi:light-dark(#cf2f87,#ff78bd);--sv:light-dark(#7c3aed,#b48cff);--blade:light-dark(#3d3aa8,#8f8cff);--dd:light-dark(#9c3b1b,#e2835f);--green:light-dark(#2f8038,#6cc574);--fire:#ff8f2b;--grey:#a3a9b1;--plain:#cbb287;--twig:light-dark(#4b5058,#b9c0cb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+[hidden]{display:none!important}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template:"title nav" auto "map map" minmax(0,1fr) "time time" auto/minmax(0,1fr) auto}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;background:none}
+:focus-visible{outline:3px solid var(--ff);outline-offset:2px}
+.i{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Title and actions */
+header{grid-area:title;display:flex;align-items:center;gap:11px;padding:10px 16px}
+header svg{flex:none;width:30px;height:30px}h1{font-size:20px;font-weight:800;letter-spacing:-.015em}
+nav{grid-area:nav;display:flex;gap:8px;padding:8px 16px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 15px;border-radius:12px;background:var(--fill);font-weight:600}
+#find{width:300px;justify-content:flex-start;color:var(--mute);font-weight:500}
+kbd{margin-left:auto;font:600 13px/22px Figtree,sans-serif;width:22px;text-align:center;border-radius:6px;background:var(--card)}
+
+/* Map */
+main{grid-area:map;position:relative;overflow:hidden;border-block:1px solid var(--line)}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-4px}
+#map.drag{cursor:grabbing}
+#ruler{position:absolute;inset:0 0 auto;height:30px;overflow:hidden;pointer-events:none;background:var(--bg);border-bottom:1px solid var(--line);color:var(--mute);font-size:14px;font-weight:600;line-height:29px}
+#ruler span{position:absolute;top:0;left:0;padding-left:8px;border-left:1px solid var(--line);white-space:nowrap}
+#tags button{position:absolute;left:0;top:0;padding:5px 11px 6px;border-radius:9px;box-shadow:0 0 0 3px var(--bg);text-align:left;white-space:nowrap;line-height:1.2;will-change:transform}
+#tags b,#tags span{display:block}#tags b{font-size:15px;font-weight:800}#tags span{font-size:13px;font-weight:500}
+#tags .short span,#tags .far b{display:none}#tags .far{padding:3px 9px 4px;border-radius:7px}#tags .far span{font-weight:700}#tags .dim{opacity:.25}
+.film,.twig,#seal,#battle{cursor:pointer}.film:focus,.twig:focus,#seal:focus,#battle:focus{outline:none}
+.lab{font:600 18px Figtree,system-ui,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;paint-order:stroke}
+.far .film .lab,.far .twig .lab{display:none}
+.dim{opacity:.13}.off{display:none}
+.pin,.ping{display:none}.pin{transform:scale(var(--pk,1))}.pinned .pin{display:block}.pinned.up .lab{transform:translateY(-56px)}
+.now .ping{display:block}
+.film:focus-visible .hit,.twig:focus-visible .hit{stroke:var(--ff);stroke-width:4}#seal:focus-visible .hit,#battle:focus-visible .hit{stroke:var(--ff);stroke-width:8}
+.float{position:absolute;background:var(--card);border-radius:14px;box-shadow:var(--shadow),0 0 0 1px var(--line)}
+#mini{left:14px;bottom:14px;width:216px;padding:8px;cursor:pointer;touch-action:none}
+#zoom{right:14px;bottom:14px;display:grid;overflow:hidden}#zoom button{width:44px;height:44px;display:grid;place-items:center}#zoom button+button{border-top:1px solid var(--line)}
+#hud{left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;width:max-content;max-width:min(520px,calc(100% - 28px));min-height:44px;padding:0 5px 0 16px}
+#say{flex:1;padding:8px 11px 8px 0;font-size:15px;font-weight:500;line-height:1.25}
+#hb{display:flex;align-items:center;gap:4px}#hb button{height:44px;min-width:40px;padding:0 6px;display:grid;place-items:center;border-radius:9px}#hb #hn{padding:0 14px;height:36px;background:var(--ink);color:var(--bg);font-weight:700}
+
+/* Detail panel */
+#panel{z-index:2;left:8px;right:8px;bottom:8px;max-height:min(62%,460px);display:flex;flex-direction:column;overflow:hidden;border-radius:18px}
+.hd{position:relative;padding:15px 62px 17px 18px}.hd p{font-size:15px;font-weight:600}.hd h2{margin-top:2px;font-size:26px;font-weight:800;letter-spacing:-.02em;outline:none}
+#close{position:absolute;right:9px;top:9px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+#body{flex:1;overflow:auto;overscroll-behavior:contain;padding:15px 18px 16px}#body>p+p{margin-top:10px}
+#body h3{margin:19px 0 6px;font-size:14px;font-weight:600;color:var(--mute)}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:7px 10px;border-radius:10px;text-align:left;line-height:1.25;font-weight:600}
+#body .row{width:calc(100% + 20px);margin-inline:-10px}.row>span:first-of-type{flex:1}.row small{display:block;font-size:14px;font-weight:400;color:var(--mute)}.row .i{width:16px;height:16px;color:var(--mute)}
+.sw{flex:none;width:14px;height:14px;border-radius:50%}
+.act{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 17px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+.pn{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.pn button{min-height:58px;padding:8px 18px;text-align:left;font-size:15px;font-weight:600;line-height:1.2}.pn button:last-child{grid-column:2;text-align:right}.pn button:first-child{grid-column:1}.pn small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+
+/* Timeline */
+#time{grid-area:time;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:9px 16px}
+#play{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}#play .i{fill:currentColor;stroke-width:1.5}
+#play .pa,#play[aria-pressed=true] .pl{display:none}#play[aria-pressed=true] .pa{display:block}
+#tl{position:relative;height:64px}
+#bars i{position:absolute;bottom:20px;width:clamp(4px,1.6%,16px);transform:translateX(-50%);display:grid;gap:1px}#bars b{height:5px;border-radius:1.5px}#bars .off{display:grid;opacity:.2}
+#bars span{position:absolute;bottom:-1px;transform:translateX(-50%);font-size:13px;line-height:18px;color:var(--mute)}#bars span:first-of-type{transform:translateX(-8px)}#bars span:last-of-type{transform:translateX(calc(-100% + 8px))}
+#yr{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:46px;margin:0;background:none;cursor:pointer}
+#yr::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:46px;border-radius:6px;border:2.5px solid var(--ink);background:none}
+#yr::-moz-range-thumb{box-sizing:border-box;width:16px;height:46px;border-radius:6px;border:2.5px solid var(--ink);background:none}
+output{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* Search, heroes, guide */
+dialog{width:min(600px,calc(100vw - 24px));height:min(720px,calc(100dvh - 48px));max-width:none;max-height:none;padding:0;border:0;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(8,10,14,.5)}dialog:focus{outline:none}
+.dh{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}.dh h2{flex:1;font-size:22px;font-weight:800;letter-spacing:-.015em}
+#q{flex:1;height:46px;padding:0;border:0;background:none;outline:none;font-size:18px;font-weight:500;-webkit-appearance:none;appearance:none}#q::placeholder{color:var(--mute);opacity:1}#q::-webkit-search-cancel-button{display:none}
+#dx{width:46px;height:46px;display:grid;place-items:center;border-radius:12px}
+#res{flex:1;overflow:auto;overscroll-behavior:contain;padding:8px 10px 24px}#res>p{padding:0 10px;margin:10px 0;max-width:64ch}
+#res h3{display:flex;align-items:center;gap:10px;margin:18px 10px 4px;font-size:15px;font-weight:800}#res h3 small{font-size:14px;font-weight:400;color:var(--mute)}#res .act{margin:4px 10px}
+.yr{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.dots{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;width:min(174px,42%)}.dots i{width:11px;height:11px;border-radius:50%}
+.kr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:8px 10px}.kr svg{width:84px;height:49px;border-radius:10px;background:var(--bg)}
+
+@media(hover:hover){.row:hover,#zoom button:hover,.pn button:hover,#dx:hover,#hb button:not(#hn):hover{background:var(--fill)}#nav .b:hover{background:var(--line)}#close:hover{background:rgba(128,128,128,.3)}.film:hover .st{transform:scale(1.18)}}
+@media(min-width:680px){#panel{left:auto;right:14px;top:44px;bottom:auto;width:372px;max-height:calc(100% - 58px)}main:has(#panel:not([hidden])) #zoom{right:400px}main:has(#panel:not([hidden])) #hud{left:calc(50% - 193px);max-width:calc(100% - 500px)}}
+@media(max-width:1080px){#mini{display:none}#find{width:210px}#hud{left:14px;transform:none;max-width:calc(100% - 86px)}main:has(#panel:not([hidden])) #hud{left:14px;max-width:calc(100% - 472px)}}
+@media(max-width:679px){#bars span:nth-of-type(2){display:none}body{grid-template:"title" auto "map" minmax(0,1fr) "time" auto "nav" auto/minmax(0,1fr)}
+header{padding:9px 14px}header svg{width:26px;height:26px}h1{font-size:18px}
+nav{padding:2px 12px max(10px,env(safe-area-inset-bottom,0px))}#find{flex:1;width:auto}#help{padding:0}#help span,kbd{display:none}
+#time{gap:11px;padding:7px 12px 4px}output{font-size:22px}#hud{left:10px;bottom:10px}#zoom{right:10px;bottom:10px}
+main:has(#panel:not([hidden])) :is(#zoom,#hud){visibility:hidden}
+dialog{width:100vw;height:calc(100dvh - 28px);margin:auto 0 0;border-radius:20px 20px 0 0}.hd h2{font-size:23px}}
+@media(max-height:520px){#mini{display:none}header{padding-block:4px}nav{padding-block:4px}#time{padding-block:3px}#panel{top:8px;max-height:calc(100% - 16px)}}
+@media(prefers-reduced-motion:no-preference){
+#panel{animation:rise .24s cubic-bezier(.2,.8,.2,1)}dialog[open]{animation:rise .22s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;translate:0 18px}}
+.st{transition:transform .15s}.now .pin>g{animation:drop .36s cubic-bezier(.3,1.5,.5,1)}@keyframes drop{from{transform:translateY(-46px);opacity:0}}
+.now .ping{animation:ping 1.8s ease-out infinite}@keyframes ping{from{transform:scale(.5);opacity:.9}to{transform:scale(2.3);opacity:0}}}
+</style></head><body>
+<header><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 32V25Q7 16 16 16T25 7V0" fill="none" stroke="var(--ff)" stroke-width="5"/><path d="M0 16H32" stroke="var(--main)" stroke-width="8"/><circle cx="16" cy="16" r="7.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/></svg><h1>Marvel movie multiverse map</h1></header>
+<nav id="nav" aria-label="Explore">
+<button class="b" id="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search films<kbd aria-hidden="true">/</kbd></button>
+<button class="b" id="track"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.500"/></svg>Heroes</button>
+<button class="b" id="help" aria-label="Guide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.01"/></svg><span>Guide</span></button></nav>
+<main>
+<svg id="map" role="group" tabindex="0" aria-label="Map of Marvel films by universe. Drag or use the arrow keys to move, pinch or press plus and minus to zoom."><defs><clipPath id="clip"><rect id="cr" x="-9000" y="-3000" width="20000" height="6000"/></clipPath></defs><g id="w"></g></svg>
+<div id="tags"></div><div id="ruler" aria-hidden="true"></div><svg id="mini" class="float" aria-hidden="true"></svg>
+<div id="hud" class="float"><p id="say" role="status"></p><span id="hb" hidden><button id="hp" aria-label="Previous sighting"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="hn">Next</button><button id="hx" aria-label="Stop tracking"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
+<div id="zoom" class="float"><button id="zin" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="fit" aria-label="Show every universe"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+<section id="panel" class="float" aria-label="Details" hidden></section>
+</main>
+<div id="time"><button id="play" aria-label="Play the timeline" aria-pressed="false"><svg class="i pl" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></svg><svg class="i pa" viewBox="0 0 24 24"><path d="M7 5.500h3v13H7zM14 5.500h3v13h-3z"/></svg></button>
+<div id="tl"><div id="bars" aria-hidden="true"></div><input type="range" id="yr" min="0" step="1" aria-label="Show films up to this year"></div><output id="yo" for="yr"></output></div>
+<dialog id="dlg" aria-labelledby="dt" tabindex="-1"><div class="dh"><h2 id="dt"></h2><input id="q" type="search" placeholder="Film, hero or Earth number" aria-label="Search films and universes" enterkeyhint="search" autocomplete="off"><button id="dx" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="res"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+// Universes: number, nickname, row, colour, whether the number is spoken/shown on screen, description, sealed fate
+const U={
+m:{n:'Earth-616',k:'The main MCU',y:0,c:'main',s:'On screen, first in Multiverse of Madness. Older Marvel handbooks used Earth-199999.',d:'The Sacred Timeline: Iron Man, the Avengers, Wakanda and Tom Holland’s Spider-Man all live here.',f:'Collides with Earth-828 at the end of Doomsday. Doom builds Battleworld from what is left.'},
+xo:{n:'Earth-10005',k:'X-Men, original run',y:-590,c:'xm',s:'On screen in Deadpool & Wolverine.',d:'The first X-Men timeline. It leads to the Sentinel future that Days of Future Past sends Logan back to 1973 to prevent.'},
+x:{n:'Earth-10005',k:'X-Men, after the 1973 rewrite',y:-460,c:'xm',s:'On screen in Deadpool & Wolverine. Fan databases split this strand into its own numbers.',d:'The timeline left behind once Days of Future Past changes 1973. Deadpool lives here, and Deadpool & Wolverine files all of it under Earth-10005.',f:'Survives its clash with Earth-1127, then is destroyed when Doom turns a cannon on it.'},
+f:{n:'Earth-828',k:'First Steps Fantastic Four',y:-220,c:'ff',s:'On screen in The Fantastic Four: First Steps.',d:'A 1960s-styled retro-future where the Fantastic Four are the only super-team. Doctor Doom’s Latveria is here too.',f:'Collides with Earth-616 at the end of Doomsday.'},
+s:{n:'Earth-688',k:'Sony’s Venom universe',y:210,c:'ssu',s:'From promotion for Across the Spider-Verse, echoing the fan number TRN688.',d:'Home of Venom, Morbius and Kraven: Spider-Man’s villains, mostly without Spider-Man.'},
+w:{n:'Earth-120703',k:'Andrew Garfield’s Spider-Man',y:345,c:'webb',s:'A Marvel reference number, not spoken in the films.',d:'The two Amazing Spider-Man films. Its Peter, the Lizard and Electro all reach the MCU in No Way Home.'},
+r:{n:'Earth-96283',k:'Tobey Maguire’s Spider-Man',y:480,c:'raimi',s:'A Marvel reference number, not spoken in the films.',d:'Sam Raimi’s trilogy. Its Peter, Green Goblin, Doc Ock and Sandman all reach the MCU in No Way Home.',f:'The Maguire Spider-Man in Doomsday comes from Earth-1127, a different number from this one. Most coverage reads him as a variant.'},
+v:{n:'Earth-1610',k:'Miles Morales’ Spider-Verse',y:630,c:'sv',s:'On screen in Across the Spider-Verse. Databases add a B to separate it from the comics.',d:'Miles’ Brooklyn, and the jumping-off point for the animated Spider-Society.'},
+ff:{n:'Earth-121698',k:'2005 Fantastic Four',y:-730,c:'ff',s:'A Marvel reference number.',d:'The Ioan Gruffudd and Jessica Alba team. Chris Evans’ Johnny Storm turns up again in the Void.'},
+d:{n:'Earth-701306',k:'Daredevil and Elektra',y:-860,c:'dd',s:'A Marvel reference number.',d:'Ben Affleck’s Daredevil and Jennifer Garner’s Elektra. She survives in the Void; he does not.'},
+b:{n:'Earth-26320',k:'Wesley Snipes’ Blade',y:-990,c:'blade',s:'A Marvel reference number.',d:'The vampire-hunting trilogy that began Marvel’s modern film run. Blade returns in the Void.'},
+ca:{n:'Earth-697064',k:'1990 Captain America',y:-860,c:'plain',s:'A Marvel fan-database number.',d:'A single-film world with its own Red Skull.'},
+f1:{n:'Earth-94000',k:'Unreleased Fantastic Four',y:-730,c:'plain',s:'A Marvel fan-database number.',d:'The low-budget 1994 film that was finished and never officially released.'},
+p1:{n:'Earth-58627',k:'Dolph Lundgren’s Punisher',y:780,c:'grey',s:'A Marvel reference number.',d:'The first film Punisher, in a world of his own.'},
+p2:{n:'Earth-58732',k:'Thomas Jane’s Punisher',y:780,c:'grey',s:'A Marvel reference number.',d:'A separate Punisher continuity set largely in Tampa.'},
+p3:{n:'Earth-47281',k:'Ray Stevenson’s Punisher',y:780,c:'grey',s:'A Marvel reference number.',d:'A reboot rather than a sequel, so it gets a third Punisher universe.'},
+bh:{n:'Earth-14123',k:'San Fransokyo',y:780,c:'plain',s:'A Marvel reference number.',d:'Disney’s animated Big Hero 6 world, continued in its TV series.'},
+f2:{n:'Earth-15866',k:'2015 Fantastic Four',y:910,c:'ff',s:'A Marvel reference number.',d:'Josh Trank’s one-film reboot.',f:'Fans reported this Earth marked destroyed on a TVA monitor in Endgame Encore. The screenshot is disputed.'},
+h:{n:'Earth-58470',k:'Howard the Duck',y:910,c:'plain',s:'A Marvel reference number.',d:'Where Marvel’s feature films start, in Cleveland. A different Howard lives on Earth-616.'},
+hu:{n:'Earth-400083',k:'Eric Bana’s Hulk',y:910,c:'green',s:'A Marvel reference number.',d:'Ang Lee’s Hulk. The Incredible Hulk (2008) starts over on Earth-616.',f:'Reported as terminated on a TVA monitor in Endgame Encore.'},
+mt:{n:'Earth-58460',k:'Man-Thing',y:780,c:'green',s:'A Marvel fan-database number.',d:'A swamp-horror film that stands alone.'},
+g:{n:'Earth-121347',k:'Nicolas Cage’s Ghost Rider',y:910,c:'fire',s:'A Marvel reference number.',d:'Johnny Blaze’s two films.'}};
+// Films: id, title, map label, US release (or first release), universe, note, other universes touched, forced label side
+const F=`hd|Howard the Duck||1986-08|h|Howard is pulled from Duckworld to Cleveland, so even the first one has a dimension hop.
+p89|The Punisher||1989-10|p1|Frank Castle’s first film, tied to nothing before or after it.
+ca90|Captain America||1990-12|ca|Steve Rogers fights an Italian Red Skull. No link to the MCU.
+f94|The Fantastic Four||1994-05|f1|Completed, then shelved. It survives through bootlegs.
+b1|Blade||1998-08|b|Opens the Blade universe.
+x1|X-Men||2000-07|xo|Opens the X-Men universe.
+b2|Blade II||2002-03|b|Continues directly from Blade.
+s1|Spider-Man||2002-05|r|Opens the Raimi universe. Green Goblin is later pulled out of it.
+dd|Daredevil||2003-02|d|Opens the Daredevil and Elektra universe.
+x2|X2||2003-05|xo|Continues the original X-Men timeline.
+hu|Hulk||2003-06|hu|One film, one universe.
+p04|The Punisher||2004-04|p2|A fresh start for Frank Castle.
+s2|Spider-Man 2||2004-06|r|Doc Ock is later pulled into the MCU from this story.
+b3|Blade: Trinity||2004-12|b|Introduces Ryan Reynolds as Hannibal King, long before Deadpool meets Blade.
+el|Elektra||2005-01|d|A spin-off that shares Daredevil’s universe.
+mt|Man-Thing||2005-04|mt|Premiered on US television after a limited release abroad.
+f05|Fantastic Four||2005-07|ff|Opens the first released Fantastic Four universe.
+x3|X-Men: The Last Stand|The Last Stand|2006-05|xo|Its deaths are undone by Days of Future Past.
+gr|Ghost Rider||2007-02|g|Opens the Ghost Rider universe.
+s3|Spider-Man 3||2007-05|r|Ends the trilogy. Sandman later crosses into the MCU.
+f07|Fantastic Four: Rise of the Silver Surfer|Rise of the Silver Surfer|2007-06|ff|The last we see of this team until Johnny Storm reappears in the Void.
+im|Iron Man||2008-05|m|The main MCU universe begins.
+ih|The Incredible Hulk||2008-06|m|A new Hulk, on the MCU’s Earth.
+wz|Punisher: War Zone||2008-12|p3|Ignores the 2004 film and starts a third Punisher world.
+wo|X-Men Origins: Wolverine|Origins: Wolverine|2009-05|xo|A prequel. Deadpool 2 later jokes its Wade Wilson out of existence.
+i2|Iron Man 2||2010-05|m|Stays entirely on Earth-616.
+t1|Thor||2011-05|m|The Nine Realms are other worlds inside Earth-616, not other universes.
+xf|X-Men: First Class|First Class|2011-06|xo|Set in 1962, before the 1973 split, so it belongs to both X-Men strands.
+c1|Captain America: The First Avenger|The First Avenger|2011-07|m|Set mostly in the 1940s of Earth-616.
+g2|Ghost Rider: Spirit of Vengeance|Spirit of Vengeance|2012-02|g|A loose sequel with the same Johnny Blaze.
+a1|The Avengers||2012-05|m|Endgame later returns to this battle and creates a branch.
+as|The Amazing Spider-Man||2012-07|w|Opens the Webb universe. The Lizard later crosses into the MCU.
+i3|Iron Man 3||2013-05|m|Stays entirely on Earth-616.
+tw|The Wolverine||2013-07|xo|Follows The Last Stand. Its credits scene sets up Days of Future Past.
+t2|Thor: The Dark World|The Dark World|2013-11|m|Endgame later revisits this story and creates a branch.
+c2|Captain America: The Winter Soldier|The Winter Soldier|2014-04|m|Stays entirely on Earth-616.
+a2|The Amazing Spider-Man 2||2014-05|w|Electro later crosses into the MCU.
+df|X-Men: Days of Future Past|Days of Future Past|2014-05|xo|The split. Logan’s mind goes from 2023 back to 1973, and changing that year rewrites everything after it.|x|1
+g1|Guardians of the Galaxy|Guardians of the Galaxy|2014-08|m|Endgame later revisits its opening and creates a branch.
+bh|Big Hero 6||2014-11|bh|Based on a Marvel team, made by Disney Animation, linked to nothing else.
+au|Avengers: Age of Ultron|Age of Ultron|2015-05|m|Stays entirely on Earth-616.
+am|Ant-Man||2015-07|m|Introduces the Quantum Realm, which later makes the time heist possible.
+f15|Fantastic Four||2015-08|f2|Sends its team to another dimension, but never meets another film.
+dp|Deadpool||2016-02|x|Lives in the X-Men universe while mocking how confusing its timelines are.
+cw|Captain America: Civil War|Civil War|2016-05|m|Brings Spider-Man into Earth-616.
+ap|X-Men: Apocalypse|Apocalypse|2016-05|x|Set in 1983 of the rewritten timeline.
+ds|Doctor Strange||2016-11|m|The first MCU film to talk about a multiverse.
+lo|Logan||2017-03|x|Set in 2029. Fans long filed it as a separate future, Earth-17315. Deadpool & Wolverine treats it as Earth-10005.
+v2|Guardians of the Galaxy Vol. 2|Guardians Vol. 2|2017-05|m|Stays entirely in the Earth-616 universe.
+sh|Spider-Man: Homecoming|Homecoming|2017-07|m|Its Vulture is later thrown into Sony’s universe.
+t3|Thor: Ragnarok|Ragnarok|2017-11|m|Stays entirely in the Earth-616 universe.
+bp|Black Panther||2018-02|m|Stays entirely on Earth-616.
+iw|Avengers: Infinity War|Infinity War|2018-04|m|Strange looks ahead at 14,000,605 possible futures.
+d2|Deadpool 2||2018-05|x|Cable arrives from a bad future, and Wade tidies up the timeline in the credits.
+aw|Ant-Man and the Wasp||2018-07|m|Explores the Quantum Realm, inside Earth-616.
+ve|Venom||2018-10|s|Opens Sony’s live-action villain universe.
+iv|Spider-Man: Into the Spider-Verse|Into the Spider-Verse|2018-12|v|Five Spider-heroes land in Miles’ world: Peter B. Parker, Gwen, Noir, Peni Parker and Spider-Ham.|e65
+cm|Captain Marvel||2019-03|m|Set in 1995 of Earth-616.||-1
+eg|Avengers: Endgame|Endgame|2019-04|m|The time heist visits 1970, 2012, 2013 and 2014. Changing the past makes new branches instead of changing the present.|z70,z12,z13,z14,z49|1
+dk|Dark Phoenix||2019-06|x|Set in 1992 of the rewritten timeline.
+fh|Spider-Man: Far From Home|Far From Home|2019-07|m|Mysterio claims to be from Earth-833. He is lying.
+nm|The New Mutants||2020-08|x|The last of the Fox-era X-Men films, loosely tied to the rest.
+bw|Black Widow||2021-07|m|Set just after Civil War on Earth-616.
+sc|Shang-Chi and the Legend of the Ten Rings|Shang-Chi|2021-09|m|Ta Lo is a hidden dimension, not another universe.
+vc|Venom: Let There Be Carnage|Let There Be Carnage|2021-10|s|Its credits scene drops Eddie Brock into Earth-616.|m|1
+et|Eternals||2021-11|m|Stays entirely in the Earth-616 universe.||1
+nw|Spider-Man: No Way Home|No Way Home|2021-12|m|A broken spell pulls in Spider-Men and villains from two other film series, plus a brief visit from Venom.|r,w,s|-1
+mo|Morbius||2022-04|s|The Vulture from Homecoming is transported here in the credits.|m|1
+mm|Doctor Strange in the Multiverse of Madness|Multiverse of Madness|2022-05|m|Strange and America Chavez fall through many universes and stop in Earth-838, home of the Illuminati.|e838,e617,sin|1
+lt|Thor: Love and Thunder|Love and Thunder|2022-07|m|Stays entirely in the Earth-616 universe.||-1
+wf|Black Panther: Wakanda Forever|Wakanda Forever|2022-11|m|Stays entirely on Earth-616.||1
+qu|Ant-Man and the Wasp: Quantumania|Quantumania|2023-02|m|Set in the Quantum Realm. The credits show a council of Kangs gathered from across the multiverse.||-1
+v3|Guardians of the Galaxy Vol. 3|Guardians Vol. 3|2023-05|m|Counter-Earth is another planet here, not another universe.||1
+ac|Spider-Man: Across the Spider-Verse|Across the Spider-Verse|2023-06|v|The most widely travelled film on the map. Miles visits Mumbattan and Nueva York, and ends up on the wrong Earth.|e65,e50,e92,e42,leg,s,m|1
+tm|The Marvels||2023-11|m|Monica Rambeau is stranded in a neighbouring universe with an X-Mansion.|xm2|1
+mw|Madame Web||2024-02|s|Set in 2003, around the birth of a Peter Parker. Part of Sony’s series, but it never confirms a shared Earth with Venom.||1
+dw|Deadpool & Wolverine||2024-07|x|Wade is recruited by the TVA, visits Earth-616, then is dumped in the Void with heroes from cancelled film series.|m,void,ff,d,b|1
+vl|Venom: The Last Dance|The Last Dance|2024-10|s|Opens in Earth-616, then sends Eddie home.|m|1
+kr|Kraven the Hunter||2024-12|s|The last film in Sony’s villain universe.||-1
+bn|Captain America: Brave New World|Brave New World|2025-02|m|Stays on Earth-616. The Leader warns that other worlds are coming.||-1
+tb|Thunderbolts*||2025-05|m|In the credits scene, a Fantastic Four ship arrives from Earth-828.|f|1
+fs|The Fantastic Four: First Steps|First Steps|2025-07|f|Takes place entirely on Earth-828.||1
+nd|Spider-Man: Brand New Day|Brand New Day|2026-07|m|Peter’s story continues on Earth-616. The credits scene hints at a Spider-Man far from home.||-1
+ad|Avengers: Doomsday|Doomsday|2026-12|m|The Avengers, the X-Men and the Fantastic Four meet as three universes come together.|x,f|1`.split('\n').map((l,i)=>{const[id,t,lb,dt,u,n,to='',sd]=l.split('|');return{id,t,lb:lb||t,y:+dt.slice(0,4),mo:+dt.slice(5),u,n,to:to?to.split(',').filter(Boolean):[],sd:+sd||0,i,x:i*100}});
+const by=Object.fromEntries(F.map(f=>[f.id,f]));
+// Side branches: parent film, offset, name, sub, note
+const T={
+z70:['eg',150,-335,'1970','Camp Lehigh','Tony and Steve take the Tesseract and Pym particles from an army base, and Tony meets his father.'],
+z12:['eg',165,-285,'2012','New York','The heist goes wrong and Loki escapes with the Tesseract. The Loki series picks up from here.'],
+z13:['eg',180,-235,'2013','Asgard','Thor sees his mother once more, and leaves with his hammer.'],
+z14:['eg',195,-185,'2014','Morag','This branch’s Thanos, Gamora and Nebula follow the Avengers to the present, and never go home.'],
+z49:['eg',210,-135,'1940s','Steve and Peggy','Steve goes back to live with Peggy. The writers and directors have disagreed about whether that was a separate branch.'],
+e838:['mm',150,-265,'Earth-838','the Illuminati','Peggy Carter is Captain Carter and Charles Xavier sits on the council. The name Earth-616 is first given to the MCU here.'],
+e617:['mm',165,-205,'Earth-617','Defender Strange','Home of the ponytailed Strange who dies in the opening scene.'],
+sin:['mm',180,-145,'Unnumbered','Sinister Strange','A world broken by an incursion, with one corrupted Strange left in it.'],
+xm2:['tm',95,-150,'Unnumbered','the X-Mansion world','Monica wakes beside Beast and a version of her mother named Binary.'],
+e65:['ac',165,-110,'Earth-65','Spider-Gwen','Gwen Stacy’s watercolour New York.'],
+e50:['ac',185,-55,'Earth-50101','Mumbattan','Pavitr Prabhakar’s city, where Miles breaks a canon event.'],
+e92:['ac',195,0,'Earth-928','Nueva York','Miguel O’Hara’s future, and headquarters of the Spider-Society.'],
+e42:['ac',185,55,'Earth-42','no Spider-Man','The Earth whose spider bit Miles instead. Another Miles became the Prowler.'],
+leg:['ac',165,110,'Earth-13122','the LEGO world','A brick-built Peter Parker reports an anomaly.'],
+void:['dw',0,-135,'The Void','end of time','Not a universe but the TVA’s dumping ground. Johnny Storm, Elektra, Blade and a Gambit are all stranded here.']};
+
+// Heroes to track: name, actor, film ids. A "!" marks a sighting that stays hidden until the Doomsday ending is opened.
+const H=[
+['Spider-Man','Tom Holland','cw sh iw eg fh vc nw nd'],['Spider-Man','Tobey Maguire','s1 s2 s3 nw'],['Spider-Man','Andrew Garfield','as a2 nw'],['Miles Morales','Shameik Moore','iv ac'],
+['Wolverine','Hugh Jackman','x1 x2 x3 wo xf tw df ap lo dw ad!'],['Deadpool','Ryan Reynolds','wo dp d2 dw ad!'],['Professor X','Patrick Stewart','x1 x2 x3 wo tw df lo mm ad'],
+['Iron Man','Robert Downey Jr.','im ih i2 a1 i3 au cw sh iw eg'],['Captain America','Chris Evans','c1 a1 c2 au am cw sh iw cm eg ad'],['Thor','Chris Hemsworth','t1 a1 t2 au ds t3 iw eg lt ad'],['Loki','Tom Hiddleston','t1 a1 t2 t3 iw eg ad'],['Doctor Strange','Benedict Cumberbatch','ds t3 iw eg nw mm'],
+['Venom','Tom Hardy','ve vc nw vl'],['Blade','Wesley Snipes','b1 b2 b3 dw'],['Human Torch','Chris Evans','f05 f07 dw']];
+const step=100,last=by.ad.x,Y0=-1090,Y1=1010,X0=-150,X1=last+1150,N=F.length;
+const col=c=>`var(--${c})`,fy=f=>U[f.u].y,num=f=>U[f.u].n,run=u=>F.filter(f=>f.u===u),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let open=false,sel=null,yi=0,play=0,trk=-1,ti=-1,snd=store.get('mmm-sound')==='1';
+const years=[...new Set(F.map(f=>f.y))];yi=years.length-1;
+// ---- drawing
+const wrap=(s,m=14)=>s.split(' ').reduce((a,w)=>{const l=a[a.length-1];if(l&&(l+' '+w).length<=m)a[a.length-1]=l+' '+w;else a.push(w);return a},[]);
+const on=c=>/^(xm|fire|plain|grey)$/.test(c)?'#14161a':'var(--on)';
+const stroke=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+// A universe line, and a thinner dashed line for a crossing
+const rib=(d,c,w)=>stroke(d,'var(--bg)',w+10)+stroke(d,c,w,'stroke-linecap="round"');
+const dash=(d,c)=>stroke(d,'var(--bg)',13)+stroke(d,c,5,'stroke-dasharray="11 7"');
+// Along a row, one rounded corner, then straight to the film
+const flow=(x1,y1,x2,y2)=>{const r=Math.min(70,x2-x1,Math.abs(y2-y1)/2),v=Math.sign(y2-y1);return`M${x1} ${y1}H${x2-r}Q${x2} ${y1} ${x2} ${y1+v*r}V${y2}`};
+const DOT='<circle r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>';
+const pie=(cs,r,w,gap)=>cs.map((c,i)=>`<circle r="${r}" fill="none" stroke="${c}" stroke-width="${w}" pathLength="${cs.length}" stroke-dasharray="${1-gap} ${cs.length-1+gap}" stroke-dashoffset="${-i}" transform="rotate(-90)"/>`).join('');
+// Interchange: one ring segment per universe the film touches
+const ring=cs=>`<circle r="27" fill="var(--bg)"/>${pie(cs,19,9,cs.length*.03)}<circle r="7" fill="var(--ink)"/>`;
+const PIN='<path d="M0-4C-7-20-25-29-25-50A25 25 0 0 1 25-50C25-29 7-20 0-4Z" fill="var(--ink)" stroke="var(--bg)" stroke-width="4"/><circle cy="-50" r="9" fill="var(--bg)"/>';
+const hue=k=>col(U[k]?U[k].c:'twig');
+// Universe extents drive the sticky name tags
+const ext={};
+function draw(){
+let h='',A=last;
+years.forEach((y,i)=>{const a=F.filter(f=>f.y===y),x=a[0].x-step/2;if(i%2)h+=`<rect x="${x}" y="-6000" width="${a.length*step}" height="12000" fill="var(--band)"/>`});
+h+='<g id="lines" clip-path="url(#clip)">';
+const E=(ids,at,s)=>`<g class="edge" data-l="${ids}" data-y="${by[at].y}">${s}</g>`,nx=by.nw.x,vx=by.dw.x,vy=U.x.y-135;
+h+=E('r nw','nw',dash(flow(by.s3.x,U.r.y,nx-22,0),col('raimi')))+E('w nw','nw',dash(flow(by.a2.x,U.w.y,nx,0),col('webb')))+E('s nw vc','nw',dash(`M${nx+22} ${U.s.y}V0`,col('ssu')));
+h+=E('m mo sh','mo',dash(`M${by.mo.x} 0V${U.s.y}`,col('main')))+E('m vl','vl',dash(`M${by.vl.x} 0V${U.s.y}`,col('main')))+E('s ac','ac',dash(`M${by.ac.x} ${U.s.y}V${U.v.y}`,col('ssu')));
+h+=E('ff dw void f07','dw',dash(flow(by.f07.x,U.ff.y,vx-22,vy),col('ff')))+E('d dw void el','dw',dash(flow(by.el.x,U.d.y,vx,vy),col('dd')))+E('b dw void b3','dw',dash(flow(by.b3.x,U.b.y,vx+22,vy),col('blade')));
+h+=E('m dw','dw',dash(`M${vx} ${U.x.y}V0`,col('main')))+E('f tb','fs',dash(`M${by.tb.x} ${U.f.y}V0`,col('ff')));
+h+=E('x ad','ad',dash(flow(by.nd.x-60,U.x.y,A+12,0),col('xm')))+E('f ad','ad',dash(flow(A-140,U.f.y,A-12,0),col('ff')));
+for(const k in T){const[p,dx,dy,n,s]=T[k],f=by[p],x=f.x,y=fy(f),V=k==='void';h+=`<g class="twig" data-id="${k}" data-l="${k} ${p}" data-y="${f.y}" tabindex="0" role="button" aria-label="${n}, ${s}">${rib(V?`M${x} ${y}V${y+dy}`:`M${x} ${y}C${x+70} ${y} ${x+20} ${y+dy} ${x+dx-20} ${y+dy}H${x+dx}`,'var(--twig)',V?12:4)}<g transform="translate(${x+dx} ${y+dy})">${V?`<circle r="50" fill="var(--bg)"/><circle r="44" fill="var(--twig)"/><circle r="31" fill="none" stroke="var(--bg)" stroke-width="4"/><circle r="17" fill="var(--bg)"/>`:'<circle r="8" fill="var(--bg)" stroke="var(--twig)" stroke-width="5"/>'}</g><text class="lab" x="${x+dx+(V?62:20)}" y="${y+dy+6}">${n}, ${s}</text><rect class="hit" rx="10" x="${x+dx-20}" y="${y+dy-24}" width="270" height="48" fill="transparent"/></g>`}
+for(const k in U){const u=U[k],a=run(k),y=u.y;let x1=a[0].x-38,x2=a[a.length-1].x+38,d;
+if(k==='m')x1-=70,x2=A;if(k==='x'){const q=by.df.x;d=`M${q} ${U.xo.y}C${q+75} ${U.xo.y} ${q+55} ${y} ${q+130} ${y}H${by.nd.x-60}`;x2=by.nd.x-60}
+if(k==='xo')x2=by.df.x;if(k==='f')x1=by.tb.x-14,x2=A-140;
+ext[k]=k==='x'?[by.df.x+130,x2,1]:[x1,x2,0];
+let s=rib(d||`M${x1} ${y}H${x2}`,col(u.c),k==='m'?22:k==='x'||k==='xo'?16:13);
+if(k==='xo')s+=stroke(`M${x2+40} ${y}H${x2+290}`,'var(--xm)',6,'stroke-dasharray="1 15" stroke-linecap="round"')+`<text class="lab" x="${x2+306}" y="${y+6}">Sentinel future, erased</text>`;
+h+=`<g class="uni" data-id="${k}" data-l="${k}">${s}</g>`}
+h+='</g>';
+h+=`<g data-y="2026" id="end">${open?ending(A):`<g id="seal" tabindex="0" role="button" aria-label="Show the ending of Avengers: Doomsday, full spoilers" transform="translate(${A+110} -160)"><rect class="hit" width="430" height="320" rx="30" fill="var(--ink)"/><g fill="var(--bg)"><text font-size="42" font-weight="800" letter-spacing="-1"><tspan x="34" y="72">What Doomsday</tspan><tspan x="34" y="118">does to every</tspan><tspan x="34" y="164">universe</tspan></text></g><rect x="34" y="206" width="362" height="80" rx="20" fill="var(--main)"/><text x="215" y="256" text-anchor="middle" font-size="28" font-weight="700" fill="var(--on)">Show full spoilers</text></g>`}</g>`;
+h+='<g id="trail"></g>';
+const ps={};F.forEach(f=>{const p=ps[f.u];let sd=f.sd;if(!sd)sd=!p?1:(f.i-p.i<2||f.u==='m')?-p.s:1;ps[f.u]={i:f.i,s:sd};
+const y=fy(f),X=f.to.length,L=wrap(f.lb.replace('Vol. ','Vol.\u00a0')),o=X?31:f.u==='m'?22:19,ty=sd>0?o+17:-o-(L.length-1)*20-5;
+h+=`<g class="film${sd<0?' up':''}" data-id="${f.id}" data-l="${[f.id,f.u,...f.to].join(' ')}" data-y="${f.y}" transform="translate(${f.x} ${y})" tabindex="0" role="button" aria-label="${f.t}, ${f.y}, ${num(f)}"><rect class="hit" x="-38" y="-38" width="76" height="76" rx="18" fill="transparent"/><circle class="ping" r="26" fill="none" stroke="var(--ink)" stroke-width="4"/><g class="st">${X?ring([f.u,...f.to].map(hue)):DOT}</g><text class="lab" text-anchor="middle">${L.map((l,i)=>`<tspan x="0" y="${ty+i*20}">${l}</tspan>`).join('')}</text><g class="pin"><g>${PIN}</g></g></g>`});
+$('w').innerHTML=h;fel=[...document.querySelectorAll('#w [data-y],#bars [data-y]')];lel=[...document.querySelectorAll('#w [data-l]')];clip();mark();view()}
+let fel=[],lel=[];
+function ending(A){const bx=A+640,wed=['main','ff','xm','webb','raimi','green','fire','blade'].map(col);
+const X=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="38" fill="var(--bg)"/><circle r="31" fill="var(--ink)"/><path d="M-11-11 11 11M11-11-11 11" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/></g>`,l=(x,y,a,b)=>`<text class="lab" x="${x}" y="${y}" style="font-size:26px;font-weight:800">${a}</text><text class="lab" x="${x}" y="${y+26}" style="font-size:22px">${b}</text>`;
+return `<g id="battle" tabindex="0" role="button" aria-label="Battleworld. Open the Doomsday file"><rect class="hit" rx="30" x="${bx-170}" y="-170" width="340" height="420" fill="transparent"/>${rib(`M${A+20} 0H${bx-110}`,col('main'),22)}${rib(`M${A-140} ${U.f.y}H${A+330}C${A+450} ${U.f.y} ${A+410} -48 ${bx-110} -48`,col('ff'),13)}${rib(`M${by.nd.x-60} ${U.x.y}H${A+330}`,col('xm'),16)}${rib(`M${A-20} -590H${A+130}Q${A+200} -590 ${A+200} -520V${U.x.y-20}`,col('raimi'),13)}${X(A+200,U.x.y)}${X(A+352,U.x.y)}${dash(`M${A+110} -760H${bx-70}Q${bx} -760 ${bx} -690V-130`,col('main'))}${X(A+110,-760)}<g transform="translate(${bx} 0)"><circle r="164" fill="var(--bg)"/>${pie(wed,78,156,.02)}<circle r="34" fill="var(--bg)"/></g><text class="lab" x="${bx}" y="208" text-anchor="middle" style="font-size:46px;font-weight:800">Battleworld</text><text class="lab" x="${bx}" y="240" text-anchor="middle" style="font-size:24px">Built by Doom from the wreckage</text>${l(A-20,-655,'Earth-1127','A Maguire Spider-Man. Destroyed')}${l(A+170,-815,'Earth-1438','Destroyed. A Tony Stark variant escapes')}${l(A+405,U.x.y-2,'Earth-10005 falls','to Doom’s cannon')}<text class="lab" x="${A+90}" y="48" style="font-size:22px">Earth-616 and Earth-828 collide</text></g>`}
+// ---- camera
+let V={x:0,y:0,s:.8},raf=0,anim=0;
+const map=$('map'),W=()=>map.clientWidth,Hh=()=>map.clientHeight,FAR=.56;
+const minS=()=>Math.min(W()/(X1-X0),(Hh()-76)/(Y1-Y0))*.96;
+$('tags').innerHTML=Object.keys(U).map(k=>`<button data-go="${k}" style="background:${col(U[k].c)};color:${on(U[k].c)}" aria-label="${U[k].n}, ${U[k].k}"><b>${U[k].n}</b><span>${U[k].k}</span></button>`).join('');
+const tags=Object.fromEntries([...$('tags').children].map(e=>[e.dataset.go,{e,w:{}}])),order=['m','x','xo','f','s','v','r','w','ff','d','b','g',...Object.keys(U)].filter((k,i,a)=>a.indexOf(k)===i);
+const modes=['','short','far'];
+function measure(){for(const k in tags){const t=tags[k];for(const m of modes){t.e.className=m;t.w[m]=t.e.offsetWidth;t.h=t.h||{};t.h[m]=t.e.offsetHeight}t.m=null}}
+function view(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{V.s=Math.max(minS(),Math.min(2.4,V.s));V.x=Math.max(X0-150,Math.min(X1+150,V.x));V.y=Math.max(Y0,Math.min(Y1,V.y));
+const s=V.s,w=W(),hh=Hh(),tx=Math.round(w/2-V.x*s),ty=Math.round(hh/2-10-V.y*s),far=s<FAR;$('w').setAttribute('transform',`translate(${tx} ${ty}) scale(${s})`);map.classList.toggle('far',far);map.style.setProperty('--pk',Math.max(1,.42/s).toFixed(2));
+const box=[],lim=yi===years.length-1?1e9:clipX();
+for(const k of order){const t=tags[k],[a,b0,inside]=ext[k],b=Math.min(b0,lim),x1=a*s+tx,x2=b*s+tx,cy=U[k].y*s+ty;let m=far?'far':'',W1=t.w[m],l=inside?x1:x1-W1-2,ok=b>a&&x2>0&&x1<w+W1&&cy>34&&cy<hh-54&&!(far&&trk>=0);
+if(ok&&l<4){if(!far){m='short';W1=t.w[m]}l=Math.min(Math.max(inside?x1:x1-W1-2,4),x2-W1-24);if(l<4)l=Math.min(4,x2-W1-24);if(x2-x1<W1+60&&l<4)ok=false;if(l<-W1)ok=false}
+if(ok&&l>w)ok=false;const H1=t.h[m],r=[l,cy-H1/2,l+W1,cy+H1/2];if(ok&&box.some(q=>r[0]<q[2]+3&&r[2]+3>q[0]&&r[1]<q[3]-1&&r[3]-1>q[1]))ok=false;
+if(ok){box.push(r);if(t.m!==m){t.m=m;t.e.className=m+(t.dim?' dim':'')}t.e.style.transform=`translate(${Math.round(l)}px,${Math.round(r[1])}px)`}t.e.style.visibility=ok?'visible':'hidden'}
+let lx=-99;rs.forEach(([e,x])=>{const q=x*s+tx,ok=q-lx>48;if(ok)lx=q;e.style.transform=`translateX(${q}px)`;e.style.visibility=ok?'visible':'hidden'});
+const mv=$('mv');mv.setAttribute('x',V.x-w/2/s);mv.setAttribute('y',V.y-hh/2/s);mv.setAttribute('width',w/s);mv.setAttribute('height',hh/s)})}
+$('ruler').innerHTML=years.map(y=>`<span>${y}</span>`).join('');
+const rs=[...$('ruler').children].map((e,i)=>[e,F.find(f=>f.y===years[i]).x-50]);
+$('mini').setAttribute('viewBox',`${X0} ${Y0} ${X1-X0} ${Y1-Y0}`);
+$('mini').innerHTML=Object.keys(U).map(k=>{const a=run(k),e=k==='m'?last:k==='x'?last-150:a[a.length-1].x+60;return`<path d="M${a[0].x-60} ${U[k].y}H${e}" stroke="${col(U[k].c)}" stroke-width="${k==='m'?90:55}" stroke-linecap="round"/>`}).join('')+`<rect id="mv" rx="60" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink)" stroke-width="30"/>`;
+function go(x,y,s,ms=650){cancelAnimationFrame(anim);if(still||!ms){V={x,y,s};return view()}const a={...V},t0=performance.now(),f=t=>{let p=Math.max(0,Math.min(1,(t-t0)/ms));p=p<.5?4*p**3:1-((2-2*p)**3)/2;V={x:a.x+(x-a.x)*p,y:a.y+(y-a.y)*p,s:a.s*(s/a.s)**p};view();if(p<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+const wide=()=>innerWidth>=680;
+// Centre a point in the part of the screen that the open file leaves free
+function focusOn(x,y,s,ms){const p=$('panel'),on=!p.hidden;go(x+(on&&wide()?p.offsetWidth/2/s:0),y+(on&&!wide()?(p.offsetHeight-40)/2/s:0)-14/s,s,ms)}
+function fitAll(){const w=innerWidth;w<820?go(V.x,-40,Math.max(minS(),(Hh()-80)/2050)):go((X0+X1)/2,(Y0+Y1)/2,minS())}
+// ---- state on the map
+const clipX=()=>F.filter(f=>f.y<=years[yi]).at(-1).x+44;
+function clip(){const end=yi===years.length-1,y=years[yi];$('cr').setAttribute('width',end?20000:9000+clipX());fel.forEach(e=>e.classList.toggle('off',+e.dataset.y>y));$('yo').textContent=y;$('yr').value=yi;$('yr').setAttribute('aria-valuetext',`${y}, ${F.filter(f=>f.y<=y).length} films`)}
+const sights=i=>i<0?[]:H[i][2].split(' ').filter(k=>open||!k.endsWith('!')).map(k=>by[k.replace('!','')]);
+function mark(){const T1=sights(trk),ids=T1.map(f=>f.id),cur=trk>=0?ids[ti]:sel,f=by[sel],us=trk>=0?new Set(T1.map(f=>f.u)):f?new Set([f.u,...f.to]):sel?new Set([sel]):null;
+lel.forEach(e=>{const l=e.dataset.l.split(' '),id=e.dataset.id;let on=true;if(trk>=0)on=e.classList.contains('film')?ids.includes(id):e.classList.contains('uni')&&us.has(id);else if(sel){on=f?id===sel||e.classList.contains('edge')&&l.includes(sel)||us.has(id):l.includes(sel)}
+e.classList.toggle('dim',!on);if(e.classList.contains('film')){e.classList.toggle('pinned',id===cur||ids.includes(id));e.classList.toggle('now',id===cur)}});
+for(const k in tags){const t=tags[k];t.dim=!!us&&!us.has(k)&&!(by[T[sel]?.[0]]?.u===k);t.e.classList.toggle('dim',t.dim)}
+const tr=T1.map((f,i)=>`${i?'L':'M'}${f.x} ${fy(f)}`).join('');
+$('trail').innerHTML=T1.length?stroke(tr,'var(--bg)',12,'stroke-linecap="round"')+stroke(tr,'var(--ink)',6,'stroke-dasharray="1 13" stroke-linecap="round"'):'';hud()}
+let note='';
+function hud(){const s=sights(trk);$('hb').hidden=trk<0;let t;if(trk>=0){const h=H[trk],f=s[ti];t=f?`${f.lb}, ${num(f)} (${ti+1} of ${s.length})`:`${h[0]} (${h[1]}), ${s.length} films`;$('hn').textContent=ti<0?'Start':'Next'}else t=note||(yi<years.length-1?`${F.filter(f=>f.y<=years[yi]).length} films by ${years[yi]}`:`${N} films, ${Object.keys(U).length-1} universes. Tap a stop to explore.`);if($('say').textContent!==t)$('say').textContent=t}
+// ---- files
+const sw=c=>`<i class="sw" style="background:${col(c)}"></i>`;
+const GO='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+const chip=k=>{const[c,a,b]=U[k]?[U[k].c,U[k].n,U[k].k]:['twig',T[k][3],T[k][4][0].toUpperCase()+T[k][4].slice(1)];return`<button class="row" data-go="${k}">${sw(c)}<span>${a}<small>${b}</small></span>${GO}</button>`};
+const fchip=f=>`<button class="row" data-go="${f.id}"><span>${f.t}</span><span class="yr">${f.y}</span></button>`;
+const heroes=f=>H.map((x,i)=>sights(i).includes(f)?`<button class="row" data-trk="${i}"><span>${x[0]}<small>${x[1]}</small></span><span class="yr">Track</span>${GO}</button>`:'').join('');
+const spo=t=>open?`<p><b>In Doomsday:</b> ${t}</p><button class="act" data-do="end">See it on the map</button>`:'<button class="act" data-do="open">Show Doomsday spoiler</button>';
+const head=(c,s,t)=>`<div class="hd" style="background:${col(c)};color:${on(c)}"><p>${s}</p><h2 tabindex="-1">${t}</h2><button id="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
+const slug={},ids={};{const mk=(id,s)=>{s=s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');slug[id]=s;ids[s]=id};F.forEach(f=>mk(f.id,F.filter(g=>g.t===f.t).length>1?f.t+' '+f.y:f.t));for(const k in U)mk(k,U[k].n+(k==='xo'?' original':''));for(const k in T)mk(k,'branch '+(T[k][3]==='Unnumbered'?T[k][4]:T[k][3]))}
+function show(id,o={}){if(!by[id]&&!U[id]&&!T[id])return;stop();const kb=o.focus;if(trk>=0){const j=sights(trk).findIndex(f=>f.id===id);if(j<0)trk=ti=-1;else ti=j}
+sel=id;note='';const p=$('panel');let h,x,y,s=Math.max(.72,Math.min(V.s,1.15));
+if(by[id]){const f=by[id],a=F[f.i-1],b=F[f.i+1];if(f.y>years[yi]){yi=years.length-1;clip()}x=f.x;y=fy(f);const n=f.to.length;
+h=head(U[f.u].c,id==='f94'?'Made in 1994, never released':MON[f.mo-1]+' '+f.y,f.t)+`<div id="body"><p>${f.n}</p>`;
+if(id==='ad')h+=spo('Earth-1438 falls first. Earth-10005 outlasts Earth-1127, then Doom destroys it. Earth-616 and Earth-828 collide, and Doom makes Battleworld. A Tony Stark variant from Earth-1438 crash-lands there.');
+h+=`<h3>Set in</h3>${chip(f.u)}`;if(n)h+=`<h3>Crosses into ${n} other ${n>1?'worlds':'world'}</h3>${f.to.map(chip).join('')}`;const hs=heroes(f);if(hs)h+=`<h3>Heroes in this film</h3>${hs}`;
+h+=`</div><div class="pn">${a?`<button data-go="${a.id}"><small>Previous</small>${a.lb}</button>`:''}${b?`<button data-go="${b.id}"><small>Next</small>${b.lb}</button>`:''}</div>`}
+else if(U[id]){const u=U[id],a=run(id),vis=F.filter(f=>f.to.includes(id)&&f.u!==id);y=u.y;const near=a.reduce((m,f)=>Math.abs(f.x-V.x)<Math.abs(m.x-V.x)?f:m);x=near.x;if(near.y>years[yi]){yi=years.length-1;clip()}
+h=head(u.c,u.k,u.n)+`<div id="body"><p>${u.d}</p>${u.f?spo(u.f):''}<h3>${a.length===1?'One film':a.length+' films'} set here</h3>${a.map(fchip).join('')}${vis.length?`<h3>Also touched by</h3>${vis.map(fchip).join('')}`:''}<h3>Where the number comes from</h3><p>${u.s}</p></div>`}
+else{const t=T[id],f=by[t[0]];if(f.y>years[yi]){yi=years.length-1;clip()}x=f.x+t[1]+60;y=fy(f)+t[2];{const un=t[3]==='Unnumbered',nm=t[4][0].toUpperCase()+t[4].slice(1);h=head('twig',un?'Side branch, no number on screen':nm,un?nm:t[3])+`<div id="body"><p>${t[5]}</p><h3>Seen in</h3>${F.filter(f=>f.to.includes(id)).map(fchip).join('')}</div>`}}
+p.innerHTML=h;p.hidden=false;mark();if(kb)p.querySelector('h2').focus({preventScroll:true});if(location.hash.slice(1)!==slug[id])location.hash=slug[id];if(o.move!==false)focusOn(x,y,s,o.ms);beep(id)}
+function hide(){if(sel===null&&$('panel').hidden)return;const id=sel,had=$('panel').contains(document.activeElement);sel=null;$('panel').hidden=true;mark();if(had)(document.querySelector(`.film[data-id="${id}"]`)||map).focus({preventScroll:true});if(location.hash)location.hash=''}
+addEventListener('hashchange',()=>{const id=ids[location.hash.slice(1)];if(id){if(id!==sel)show(id)}else if(sel!==null)hide()});
+function reveal(){open=true;yi=years.length-1;const k=sel;draw();if(k)show(k,{move:false});else toEnd()}
+function toEnd(){hideQuiet();mark();const s=Math.max(.3,Math.min(.8,W()/1080,(Hh()-90)/1180));focusOn(last+390,-290,s,900)}
+function reseal(){open=false;draw();if(sel)show(sel,{move:false})}
+$('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='close')hide();else if(b.dataset.do==='open')reveal();else if(b.dataset.do==='end')toEnd();else if(b.dataset.trk){const id=sel;trackHero(+b.dataset.trk,id)}else if(b.dataset.go)show(b.dataset.go,{focus:true})};
+$('tags').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.go)};
+// ---- hero tracking
+function trackHero(i,at){stop();hideQuiet();trk=i;ti=sights(i).findIndex(f=>f.id===at);yi=years.length-1;clip();mark();const s=sights(i),xs=s.map(f=>f.x),ys=s.map(fy),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);go((a+b)/2,(c+d)/2-20,Math.max(minS(),Math.min(.9,(W()-60)/(b-a+240),(Hh()-150)/(d-c+260))),900);beep('t')}
+function hideQuiet(){sel=null;$('panel').hidden=true;if(location.hash)location.hash=''}
+function sight(d){const s=sights(trk);ti=ti<0?(d>0?0:s.length-1):(ti+d+s.length)%s.length;hideQuiet();mark();const f=s[ti];focusOn(f.x,fy(f),Math.max(.72,Math.min(V.s,1.1)),750);beep('s')}
+$('hn').onclick=()=>sight(1);$('hp').onclick=()=>sight(-1);$('hx').onclick=()=>{trk=ti=-1;mark()};
+let ac;function beep(k){if(!snd)return;try{ac=ac||new AudioContext;ac.resume();(k==='s'||k==='t'?[880,880,1320]:[660]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.setValueAtTime(0,t+.07);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.08)})}catch{}}
+// ---- pan, fling, pinch, tap
+const P=new Map();let moved=0,pd=0,vel=[0,0],pt=0,lt=0;
+const tap=(t,x,y)=>{const g=t?.closest?.('#seal,#battle,[data-id]'),n=performance.now();if(!g){if(n-lt<320&&x!==undefined){lt=0;return zoomTo(1.8,x,y)}lt=n;return hide()}if(g.id==='seal')reveal();else if(g.id==='battle')show('ad',{move:false});else show(g.dataset.id,{focus:x===undefined})};
+map.addEventListener('pointerdown',e=>{if(e.button)return;stop();cancelAnimationFrame(anim);map.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;else moved=99;pd=0;vel=[0,0];pt=e.timeStamp;map.classList.add('drag')});
+map.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY],dx=n[0]-o[0],dy=n[1]-o[1],dt=Math.max(1,e.timeStamp-pt);pt=e.timeStamp;vel=[vel[0]*.6+dx/dt*.4,vel[1]*.6+dy/dt*.4];moved+=Math.abs(dx)+Math.abs(dy);P.set(e.pointerId,n);V.x-=dx/P.size/V.s;V.y-=dy/P.size/V.s;
+if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d;vel=[0,0]}view()});
+const up=e=>{if(!P.delete(e.pointerId))return;pd=0;if(P.size)return;map.classList.remove('drag');if(e.type!=='pointerup')return;if(moved<9)return tap(document.elementFromPoint(e.clientX,e.clientY),e.clientX,e.clientY);
+if(!still&&e.timeStamp-pt<60&&Math.hypot(...vel)>.25){let t0=performance.now();const f=t=>{const d=Math.min(40,Math.max(0,t-t0));t0=t;V.x-=vel[0]*d/V.s;V.y-=vel[1]*d/V.s;const q=.995**d;vel=[vel[0]*q,vel[1]*q];view();if(Math.hypot(...vel)>.02)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}};
+map.addEventListener('pointerup',up);map.addEventListener('pointercancel',up);
+const anchor=(k,cx,cy)=>{const r=map.getBoundingClientRect(),dx=cx-r.left-W()/2,dy=cy-r.top-Hh()/2+10,s=Math.max(minS(),Math.min(2.4,V.s*k));return[V.x+dx/V.s-dx/s,V.y+dy/V.s-dy/s,s]};
+function zoom(k,cx,cy){const[x,y,s]=anchor(k,cx,cy);V={x,y,s};view()}
+function zoomTo(k,cx,cy){go(...anchor(k,cx,cy),300)}
+function zoomMid(k){const r=map.getBoundingClientRect(),p=$('panel'),on=!p.hidden;zoomTo(k,r.left+(W()-(on&&wide()?p.offsetWidth:0))/2,r.top+(Hh()-(on&&!wide()?p.offsetHeight:0))/2)}
+map.addEventListener('wheel',e=>{e.preventDefault();stop();cancelAnimationFrame(anim);const d=e.deltaY*(e.deltaMode?18:1);zoom(Math.exp(-Math.max(-120,Math.min(120,d))*(e.ctrlKey?.01:.0018)),e.clientX,e.clientY)},{passive:false});
+map.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();go(V.x+d[0]*200/V.s,V.y+d[1]*150/V.s,V.s,200)}else if((e.key==='Enter'||e.key===' ')&&e.target!==map){e.preventDefault();tap(e.target)}});
+map.addEventListener('focusin',e=>{const f=by[e.target.dataset?.id];if(f&&e.target.matches(':focus-visible')&&!P.size&&$('panel').hidden)go(f.x,fy(f),Math.max(.72,V.s),250)});
+addEventListener('keydown',e=>{if($('dlg').open||e.metaKey||e.ctrlKey||e.altKey||e.target.type==='range')return;if(e.key==='Escape'){if(sel!==null)hide();else if(trk>=0)$('hx').click()}else if(e.key==='+'||e.key==='=')zoomMid(1.5);else if(e.key==='-')zoomMid(1/1.5);else if(e.key==='0')fitAll();else if(e.key==='/'){e.preventDefault();dlg('find')}});
+$('zin').onclick=()=>zoomMid(1.5);$('zout').onclick=()=>zoomMid(1/1.5);$('fit').onclick=()=>{stop();hide();fitAll()};
+const mp=e=>{if(e.type==='pointermove'&&!e.buttons)return;stop();const r=$('mini').getBoundingClientRect();cancelAnimationFrame(anim);V.x=X0+(e.clientX-r.left)/r.width*(X1-X0);V.y=Y0+(e.clientY-r.top)/r.height*(Y1-Y0);view()};
+$('mini').addEventListener('pointerdown',mp);$('mini').addEventListener('pointermove',mp);
+// ---- years
+$('yr').max=years.length-1;
+{const at=i=>`left:calc(8px + (100% - 16px)*${i/(years.length-1)})`;
+$('bars').innerHTML=years.map((y,i)=>`<i data-y="${y}" style="${at(i)}">${F.filter(f=>f.y===y).map(f=>`<b style="background:${col(U[f.u].c)}"></b>`).join('')}</i>`).join('')+[1986,2000,2010,2020,2026].map(y=>`<span style="${at(years.indexOf(y))}">${y}</span>`).join('')}
+const yx=()=>F.filter(f=>f.y===years[yi]).at(-1);
+function stop(){if(!play)return;clearInterval(play);play=0;$('play').setAttribute('aria-pressed',false);$('play').setAttribute('aria-label','Play the timeline')}
+const clear=()=>{trk=ti=-1;sel=null;note='';$('panel').hidden=true;if(location.hash)location.hash='';mark()};
+$('yr').oninput=e=>{stop();yi=+e.target.value;clip();clear();const s=V.s;go(yx().x-W()*.22/s,V.y,s,250)};
+$('play').onclick=()=>{if(play)return stop();if(yi===years.length-1)yi=0;clip();clear();const s=Math.max(minS(),Math.min(.5,(Hh()-80)/2050));const t=()=>{clip();hud();go(yx().x-W()*.2/s,-40,s,700);if(yi===years.length-1)return stop();yi++};play=setInterval(t,1150);t();$('play').setAttribute('aria-pressed',true);$('play').setAttribute('aria-label','Pause the timeline')};
+// ---- search, heroes and guide
+let tab='find';
+const kr=(s,t)=>`<div class="kr"><svg viewBox="-60 -35 120 70" aria-hidden="true">${s}</svg><span>${t}</span></div>`;
+function list(){const s=tab==='find';$('q').hidden=!s;$('dt').hidden=s;$('dt').textContent=s?'Search':tab==='track'?'Track a hero':'Guide';let h='';
+if(s){const q=$('q').value.trim().toLowerCase();const top=q?F.filter(f=>f.t.toLowerCase().includes(q)).sort((a,b)=>b.t.toLowerCase().startsWith(q)-a.t.toLowerCase().startsWith(q)):[];if(top.length)h+='<h3>Title matches</h3>'+top.map(f=>`<button class="row" data-go="${f.id}">${sw(U[f.u].c)}<span>${f.t}</span><span class="yr">${f.y}</span></button>`).join('');for(const k in U){const u=U[k],hit=(u.n+' '+u.k+' '+u.d).toLowerCase().includes(q),a=run(k).filter(f=>!top.includes(f)).filter(f=>hit||(f.t+' '+f.y+' '+f.n+' '+H.filter(x=>x[2].split(' ').includes(f.id)).map(x=>x[0]+' '+x[1]).join(' ')).toLowerCase().includes(q));if(a.length)h+=`<h3>${sw(u.c)}<span>${u.n} <small>${u.k}</small></span></h3>`+a.map(f=>`<button class="row" data-go="${f.id}"><span>${f.t}</span><span class="yr">${f.y}</span></button>`).join('')}h=h||'<p>No matches. Try a title, a hero or an Earth number.</p>'}
+else if(tab==='track')h='<p>Pick a hero to see every film they appear in, cameos included. Each dot is a film, coloured by universe.</p>'+H.map((x,i)=>{const s=sights(i);return`<button class="row" data-trk="${i}"><span>${x[0]}<small>${x[1]}, ${s.length} films</small></span><span class="dots" aria-hidden="true">${s.map(f=>`<i style="background:${col(U[f.u].c)}"></i>`).join('')}</span></button>`}).join('');
+else h=kr(rib('M-70 0H70',col('main'),20),'<b>A line</b> is one universe, with its films in release order. Tap its name tag for more.')+kr(rib('M-70 0H70',col('main'),20)+DOT,'<b>A small stop</b> is a film that stays in its own universe.')+kr(rib('M-70 0H70',col('main'),20)+ring(['main','raimi','webb','ssu'].map(col)),'<b>An interchange</b> is a film that touches other universes. Each colour in the ring is one of them.')+kr(dash('M-60 0H60',col('webb')),'<b>A dashed line</b> shows who crossed, and into which film.')+kr(`<g transform="translate(0 32) scale(.8)">${PIN}</g>`,'<b>A pin</b> is the open film, or a sighting of the hero you’re tracking.')
++`<h3>Moving around</h3><p>Drag to move. Pinch, scroll or double-tap to zoom. On a keyboard: arrows, plus, minus, 0 for everything, slash to search.</p><h3>What’s included</h3><p>${N} films: every theatrical Marvel Comics feature through December 2026, plus a few early, shelved or TV-premiere features such as The Fantastic Four (1994) and Man-Thing. TV films, serials and direct-to-video animation are left out.</p><p>Some Earth numbers are used on screen. Many come from Marvel reference books and fan databases. Each universe’s page says which.</p><h3>Settings</h3><button class="act" data-do="snd">Tracker sound: ${snd?'on':'off'}</button>${open?'<button class="act" data-do="seal">Hide the Doomsday ending</button>':''}<p>An unofficial fan project. Not made by or connected with Marvel, Disney or Sony.</p>`;
+$('res').innerHTML=h}
+function dlg(t){stop();tab=t;list();$('dlg').showModal();$('res').scrollTop=0;if(t==='find'){$('q').focus();$('q').select()}else $('dlg').focus()}
+$('find').onclick=()=>dlg('find');$('track').onclick=()=>dlg('track');$('help').onclick=()=>dlg('help');
+$('q').oninput=()=>{list();$('res').scrollTop=0};$('q').onkeydown=e=>{if(e.key==='Enter')$('res').querySelector('[data-go]')?.click()};$('dx').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;const r=[...$('res').querySelectorAll('.row')],i=r.indexOf(document.activeElement);if(!r.length)return;e.preventDefault();if(i+d<0){if(tab==='find')$('q').focus()}else r[Math.min(r.length-1,i+d)].focus()});
+$('dlg').onclick=e=>{if(e.target===$('dlg')){const r=$('dlg').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dlg').close();return}const b=e.target.closest('button');if(!b)return;
+if(b.dataset.go){$('dlg').close();show(b.dataset.go,{focus:true})}else if(b.dataset.trk){$('dlg').close();trackHero(+b.dataset.trk)}else if(b.dataset.do==='snd'){snd=!snd;store.set('mmm-sound',snd?'1':'0');list();beep('s')}else if(b.dataset.do==='seal'){$('dlg').close();reseal()}};
+// ---- start
+const start=d=>{d=d||{};open=!!d.open;if(d.yi>=0)yi=d.yi;const home=[by.nw.x+(W()<600?50:-30),-30,W()<600?.72:.8],h=ids[location.hash.slice(1)];V=d.V||{x:home[0],y:-40,s:still?home[2]:Math.max(minS(),.24)};measure();draw();if(d.trk>=0){trk=d.trk;ti=d.ti;mark()}if(d.sel||h)show(d.sel||h,{move:!d.sel});else if(!d.V)go(...home,1300)};
+window.claude?.hot?.snapshot?.(()=>({open,yi,V,sel,trk,ti}));
+const ro=new ResizeObserver(view);
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+ro.observe(map);document.fonts?.ready.then(()=>{measure();mark();view()});
+}
+</script></body></html>
