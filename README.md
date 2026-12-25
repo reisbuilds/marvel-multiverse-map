@@ -1,10 +1,22 @@
-# Marvel movie multiverse map
+# Marvel multiverse map
 
-Every theatrical Marvel movie, mapped to the universe it happens in. An unofficial fan map.
+Marvel films, TV series, One-Shots and specials, mapped to the universe each one happens in. An unofficial fan map.
 
 **Live site:** https://reisbuilds.github.io/marvel-multiverse-map/
 
-Pan and zoom the map, tap a film to open its file, track a hero across universes, search, or replay the releases by year.
+Pan and zoom the map, tap a stop for details, mark what you've seen, track a hero across universes, search, or replay the releases by year. The Films, Series and Specials buttons choose what the map shows.
+
+## What's on it
+
+208 titles through December 2026: 84 films, 81 series, and 43 One-Shots, specials, TV films and home-video films. A series is one stop, placed at its premiere.
+
+Left out: documentaries, motion comics, trailers and other promos, toy tie-in shorts, unaired pilots, and comics imprints such as Men in Black and Kingsman.
+
+Release dates come from Wikipedia. Many Earth numbers come from the Marvel Database fan wiki rather than the screen, and the map says so where that's the case.
+
+## What you've seen
+
+The list is stored in the visitor's own browser (`localStorage`). Nothing is sent anywhere. The Seen panel has a code for copying the list to another device.
 
 ## Run it
 
@@ -16,7 +28,7 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-- `index.html`: the whole app (markup, styles, data and script)
+- `index.html`: the whole app (markup, styles, data and script). Films are in `FILMS`, everything else in `SHOWS`, universes in `U` and heroes in `H`
 - `fonts/`: Figtree, under the SIL Open Font License
 - `preview.png`: the image shown when the link is shared
 
