@@ -30,7 +30,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 
 /* Title and actions */
 header{grid-area:title;display:flex;align-items:center;gap:11px;padding:10px 16px}
-header svg{flex:none;width:30px;height:30px}h1{font-size:20px;font-weight:800;letter-spacing:-.015em}
+header svg{flex:none;width:30px;height:30px}header .i{width:20px;height:20px}#sub{font-size:14px;line-height:1.25;color:var(--mute)}#swap{flex:none;margin-left:14px;background:var(--ink);color:var(--bg)}h1{font-size:20px;font-weight:800;letter-spacing:-.015em}
 nav{grid-area:nav;display:flex;gap:8px;padding:8px 16px}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 15px;border-radius:12px;background:var(--fill);font-weight:600}
 #find{width:300px;justify-content:flex-start;color:var(--mute);font-weight:500}
@@ -44,11 +44,11 @@ main{grid-area:map;position:relative;overflow:hidden;border-block:1px solid var(
 #ruler span{position:absolute;top:0;left:0;padding-left:8px;border-left:1px solid var(--line);white-space:nowrap}
 #tags button{position:absolute;left:0;top:0;padding:5px 11px 6px;border-radius:9px;box-shadow:0 0 0 3px var(--bg);text-align:left;white-space:nowrap;line-height:1.2;will-change:transform}
 #tags b,#tags span{display:block}#tags b{font-size:15px;font-weight:800}#tags span{font-size:13px;font-weight:500}
-#tags .short span,#tags .far b{display:none}#tags .far{padding:3px 9px 4px;border-radius:7px}#tags .far span{font-weight:700}#tags .dim{opacity:.25}
-.film,.twig,#seal,#battle{cursor:pointer}.film:focus,.twig:focus,#seal:focus,#battle:focus{outline:none}
+#tags .short span,#tags .far b{display:none}#tags .far{padding:3px 9px 4px;border-radius:7px}#tags .far span{font-weight:700}#tags .dim{display:none}
+.film,.twig,.edge,#flags g,#seal,#battle{cursor:pointer}.film:focus,.twig:focus,.edge:focus,#seal:focus,#battle:focus{outline:none}.edge:focus-visible path:last-child{stroke-width:11px}
 .lab{font:600 18px Figtree,system-ui,sans-serif;fill:var(--ink);stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;paint-order:stroke}
 .far .film .lab,.far .twig .lab{display:none}
-.dim{opacity:.13}.off{display:none}
+.dim{opacity:.13}.dim .lab{visibility:hidden}.off{display:none}
 .pin,.ping{display:none}.pin{transform:scale(var(--pk,1))}.pinned .pin{display:block}.pinned.up .lab{transform:translateY(-56px)}
 .now .ping{display:block}
 .film:focus-visible .hit,.twig:focus-visible .hit{stroke:var(--ff);stroke-width:4}#seal:focus-visible .hit,#battle:focus-visible .hit{stroke:var(--ff);stroke-width:8}
@@ -57,11 +57,35 @@ main{grid-area:map;position:relative;overflow:hidden;border-block:1px solid var(
 #zoom{right:14px;bottom:14px;display:grid;overflow:hidden}#zoom button{width:44px;height:44px;display:grid;place-items:center}#zoom button+button{border-top:1px solid var(--line)}
 #hud{left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;width:max-content;max-width:min(520px,calc(100% - 28px));min-height:44px;padding:0 5px 0 16px}
 #say{flex:1;padding:8px 11px 8px 0;font-size:15px;font-weight:500;line-height:1.25}
-#hb{display:flex;align-items:center;gap:4px}#hb button{height:44px;min-width:40px;padding:0 6px;display:grid;place-items:center;border-radius:9px}#hb #hn{padding:0 14px;height:36px;background:var(--ink);color:var(--bg);font-weight:700}
+#hb{display:flex;align-items:center;gap:4px}#hb button{height:44px;min-width:44px;padding:0 6px;display:grid;place-items:center;border-radius:9px}#hb #hn{padding:0 14px;background:var(--ink);color:var(--bg);font-weight:700}
 
-#kinds{left:14px;top:42px;display:flex;gap:2px;padding:4px;border-radius:13px}#kinds button{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:9px;font-size:15px;font-weight:600;color:var(--mute)}#kinds svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;opacity:.5}
+#kinds{left:14px;top:42px;display:flex;gap:2px;padding:4px;border-radius:13px}#kinds button{display:flex;align-items:center;gap:7px;height:44px;padding:0 12px;border-radius:9px;font-size:15px;font-weight:600;color:var(--mute)}#kinds svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;opacity:.5}
 #kinds [aria-pressed=true]{background:var(--fill);color:var(--ink)}#kinds [aria-pressed=true] svg{opacity:1}
 #sn:empty{display:none}#sn{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* Folded map: only the titles where universes touch */
+.fold :is(#map,#tags,#ruler,#mini,#kinds,#hud,#zoom){visibility:hidden}.fold #time{display:none}
+#fold{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}body:not(.fold) #fold{display:none}
+#fs{position:relative;flex:1;overflow:auto;overscroll-behavior:contain}#fm{position:relative;margin:auto;overflow-x:clip;user-select:none;-webkit-user-select:none}#fm svg{display:block;overflow:visible}#fg{position:absolute;inset:0;width:100%;height:100%}
+.fcx{width:44px;height:44px;border-radius:50%}#fm .fcx{z-index:0}.fcx.dim{pointer-events:none}#fg path{cursor:pointer}#fg g:hover path:nth-child(2){stroke-width:6px}
+#fm button{position:absolute;translate:-50% -50%;padding:0;z-index:1}
+.fst{width:44px;height:44px;border-radius:50%}.fst svg{width:44px;height:44px}#fm .now{z-index:3}.fst.now,.fch.now,#here{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--ink)}
+.fl{position:absolute;width:max-content;font-size:var(--fz);font-weight:600;line-height:1.1;text-wrap:balance;text-shadow:0 0 2px var(--bg),0 0 2px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg)}.fl svg{height:11px;margin-top:3px}
+.fpi{min-width:44px;height:44px;display:grid;place-items:center}.fpi span{min-width:44px;padding:0 7px;border-radius:12px;background:var(--card);box-shadow:0 0 0 2px var(--ink);font-size:12px;font-weight:700;line-height:22px;white-space:nowrap}.fpi.now span,.fpi.all span{background:var(--ink);color:var(--bg)}
+.fch{border-radius:10px;font-size:var(--fc);line-height:1.17;text-align:left}#fm .fch{padding:0 5px 0 6px}.fch b,.fch span{display:block}.fch b{font-weight:700;text-wrap:balance}.fch span{font-weight:500;white-space:nowrap}
+.ftw{display:flex;align-items:center;min-width:44px;min-height:26px;white-space:nowrap;font-size:13px;font-weight:600}#fm .ftw{translate:-8px -50%;padding:0 6px 0 22px}.ftw{text-align:left}#fm .ftw.e{translate:calc(-100% + 8px) -50%;padding:0 22px 0 6px;text-align:right}.ftw span{line-height:1.15}
+.fvo{width:50px;height:50px;border-radius:50%;background:var(--twig);color:var(--bg);box-shadow:inset 0 0 0 3px var(--twig),inset 0 0 0 5px var(--bg);font-size:12px;font-weight:700;line-height:1.05}
+#fm .dim{opacity:.16}#fm .dim :is(b,span){visibility:hidden}#fm .fvo.dim{color:transparent}
+#fw{position:absolute;z-index:2}#fw span{display:block;width:max-content;margin:3px 0 0;padding:2px 9px 3px;border-radius:8px;background:var(--twig);color:var(--bg);font-size:13px;font-weight:600}#fw[style*=right] span{margin-left:auto}#fg .rid path:nth-child(2){stroke-width:7px}.edge.rid path:last-child{stroke-width:9px}.now .fl{margin:0 8px}.now .fl.m{margin:6px 0}.hu{display:block}@media(min-width:680px) and (min-height:700px){.hu{display:none}}@media(max-width:1179px){#fm .now[data-id=nw] .fl{margin:8px 0 0 3px}#fm:has(.now[data-id=vc]) [data-id=nw] .fl{margin-top:10px}}#fm:has(#fw span) .now .fl svg{display:none}
+#here{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%}
+#yard{flex:none;display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;border-top:1px solid var(--line);background:var(--band);font-size:14px;font-weight:600;text-align:left}#yard svg:first-child{flex:none;width:92px;height:24px}#yard span{flex:1}#yard .i{width:16px;height:16px;color:var(--mute)}
+.un{position:relative}#body .un{padding-left:44px}.un svg{position:absolute;left:10px;top:0;width:24px;height:100%}
+/* Who crossed */
+#card{z-index:2;width:370px;max-width:calc(100% - 20px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;padding:9px 6px 11px 16px}#card>*{grid-column:1}#card p{font-size:14px;line-height:1.35;color:var(--mute)}#card h2{margin:1px 0 3px;font-size:18px;font-weight:800;letter-spacing:-.01em}#card .ro{font-size:15px;color:var(--ink)}#card .ro b{font-weight:600;white-space:nowrap}#card .ro .sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+#card div{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:2px}#card button{min-width:44px;height:44px;border-radius:12px}#card .bk{padding:0 13px;margin-right:6px;background:var(--fill);font-weight:700}#cx{display:grid;place-items:center}
+.fold #card{left:10px;bottom:8px;width:auto;min-width:min(460px,calc(100% - 20px))}
+@media(min-width:1100px){.fold #card{left:0;right:0;bottom:0;max-width:none;display:flex;align-items:center;gap:18px;height:47px;padding:0 10px 0 16px;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}.fold #card div{flex-direction:row-reverse;align-items:center;gap:6px;margin-left:auto}.fold #card h2{margin:0}}
+main:has(#card:not([hidden])) :is(#hud,#mini){visibility:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Detail panel */
 #panel{z-index:2;left:8px;right:8px;bottom:8px;max-height:min(62%,460px);display:flex;flex-direction:column;overflow:hidden;border-radius:18px}
@@ -107,23 +131,23 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba
 .dots{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;width:min(174px,42%)}.dots i{width:11px;height:11px;border-radius:50%}
 .kr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:8px 10px}.kr svg{width:84px;height:49px;border-radius:10px;background:var(--bg)}
 
-@media(hover:hover){.row:hover,.all:hover,#zoom button:hover,.pn button:hover,#dx:hover,#hb button:not(#hn):hover{background:var(--fill)}#nav .b:hover{background:var(--line)}#close:hover{background:rgba(128,128,128,.3)}.film:hover .st{transform:scale(1.18)}}
+@media(hover:hover){.row:hover,.all:hover,#cx:hover,#yard:hover,#zoom button:hover,.pn button:hover,#dx:hover,#hb button:not(#hn):hover{background:var(--fill)}#nav .b:hover{background:var(--line)}#close:hover{background:rgba(128,128,128,.3)}.film:hover .st{transform:scale(1.18)}}
 @media(min-width:680px){#panel{left:auto;right:14px;top:44px;bottom:auto;width:372px;max-height:calc(100% - 58px)}main:has(#panel:not([hidden])) #zoom{right:400px}main:has(#panel:not([hidden])) #hud{left:calc(50% - 193px);max-width:calc(100% - 500px)}}
 @media(max-width:1080px){#mini{display:none}#find{width:190px}#hud{left:14px;transform:none;max-width:calc(100% - 86px)}main:has(#panel:not([hidden])) #hud{left:14px;max-width:calc(100% - 472px)}}
 @media(min-width:680px) and (max-width:860px){#find{width:44px;padding:0 12px;font-size:0;gap:0}kbd{display:none}#help span{display:none}}
 @media(max-width:679px){body{grid-template:"title" auto "map" minmax(0,1fr) "time" auto "nav" auto/minmax(0,1fr)}
-header{padding:9px 14px}header svg{width:26px;height:26px}h1{font-size:18px}
+header{padding:4px 10px 4px 14px;gap:9px}header>svg{width:26px;height:26px}h1{font-size:17px}#sub{font-size:13px}header>div{flex:1}#swap{margin:0;padding:0 11px;gap:6px;font-size:14px}#swap .i{width:18px;height:18px}
 nav{padding:2px 12px max(10px,env(safe-area-inset-bottom,0px))}#find{flex:1;width:auto}#help,#seen{padding:0}#track{padding:0 12px}#help span,#seen span,kbd{display:none}#seen:has(#sn:not(:empty)){padding:0 10px;gap:5px}#kinds{left:8px;top:38px}#kinds button{padding:0 9px;font-size:14px}
 #time{gap:11px;padding:7px 12px 4px}output{font-size:22px}#hud{left:10px;bottom:10px}#zoom{right:10px;bottom:10px}
-main:has(#panel:not([hidden])) :is(#zoom,#hud,#kinds){visibility:hidden}
+main:has(#panel:not([hidden])) :is(#zoom,#hud,#kinds),main:has(#card:not([hidden])) #zoom{visibility:hidden}.fold #panel{max-height:min(50%,350px)}#yard svg:first-child{width:17vw}
 dialog{width:100vw;height:calc(100dvh - 28px);margin:auto 0 0;border-radius:20px 20px 0 0}.hd h2{font-size:23px}}
 @media(max-height:520px){#mini{display:none}header{padding-block:4px}nav{padding-block:4px}#time{padding-block:3px}#panel{top:8px;max-height:calc(100% - 16px)}}
 @media(prefers-reduced-motion:no-preference){
 #panel{animation:rise .24s cubic-bezier(.2,.8,.2,1)}dialog[open]{animation:rise .22s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;translate:0 18px}}
-.st{transition:transform .15s}.now .pin>g{animation:drop .36s cubic-bezier(.3,1.5,.5,1)}@keyframes drop{from{transform:translateY(-46px);opacity:0}}
+.st{transition:transform .15s}#card{animation:rise .24s cubic-bezier(.2,.8,.2,1)}.now .pin>g{animation:drop .36s cubic-bezier(.3,1.5,.5,1)}@keyframes drop{from{transform:translateY(-46px);opacity:0}}
 .now .ping{animation:ping 1.8s ease-out infinite}@keyframes ping{from{transform:scale(.5);opacity:.9}to{transform:scale(2.3);opacity:0}}}
-</style></head><body>
-<header><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 32V25Q7 16 16 16T25 7V0" fill="none" stroke="var(--ff)" stroke-width="5"/><path d="M0 16H32" stroke="var(--main)" stroke-width="8"/><circle cx="16" cy="16" r="7.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/></svg><h1>Marvel multiverse map</h1></header>
+</style></head><body class="fold">
+<header><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 32V25Q7 16 16 16T25 7V0" fill="none" stroke="var(--ff)" stroke-width="5"/><path d="M0 16H32" stroke="var(--main)" stroke-width="8"/><circle cx="16" cy="16" r="7.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/></svg><div><h1>Marvel multiverse map</h1><p id="sub"></p></div><button class="b" id="swap"></button></header>
 <nav id="nav" aria-label="Explore">
 <button class="b" id="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search<kbd aria-hidden="true">/</kbd></button>
 <button class="b" id="track"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.500"/></svg>Heroes</button>
@@ -135,6 +159,8 @@ dialog{width:100vw;height:calc(100dvh - 28px);margin:auto 0 0;border-radius:20px
 <div id="kinds" class="float" role="group" aria-label="Show on the map"></div>
 <div id="hud" class="float"><p id="say" role="status"></p><span id="hb" hidden><button id="hp" aria-label="Previous sighting"><svg class="i" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="hn">Next</button><button id="hx" aria-label="Stop tracking"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
 <div id="zoom" class="float"><button id="zin" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="fit" aria-label="Show every universe"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+<div id="fold"><div id="fs"><div id="fm" role="group" aria-label="Folded map: the titles this map connects, and the crossings between them"></div></div><button id="yard"></button></div>
+<section id="card" class="float" aria-label="Crossing" hidden></section><p id="live" class="sr" role="status"></p>
 <section id="panel" class="float" aria-label="Details" hidden></section>
 </main>
 <div id="time"><button id="play" aria-label="Play the timeline" aria-pressed="false"><svg class="i pl" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></svg><svg class="i pa" viewBox="0 0 24 24"><path d="M7 5.500h3v13H7zM14 5.500h3v13h-3z"/></svg></button>
@@ -451,6 +477,18 @@ leg:['ac',165,110,'Earth-13122','the LEGO world','A brick-built Peter Parker rep
 tva:['tvLO',150,-150,'The TVA','outside time','The Time Variance Authority watches the timeline from outside it. Loki, Mobius and Sylvie turn it upside down.'],
 void:['dw',0,-135,'The Void','end of time','Not a universe but the TVA’s dumping ground. Johnny Storm, Elektra, Blade and a Gambit are all stranded here.']};
 
+// Crossings: ids lit with it, from universe, title it reaches, nudge along the line, then the card: label, who, universes, and how they read, with @ for each universe. "void" ends in the Void
+const C=[
+['r nw','r','nw',-22,'Who crossed','Peter, Green Goblin, Doc Ock and Sandman','r m','@ → @'],['w nw','w','nw',0,'Who crossed','Peter, the Lizard and Electro','w m','@ → @'],
+['s nw vc','s','nw',22,'Who crossed','Eddie Brock','s m','@ → @'],['m mo sh','m','mo',0,'Who crossed','The Vulture','m s','@ → @'],['m vl','m','vl',0,'Who crossed','Eddie Brock, on his way home','m s','@ → @'],
+['s ac','s','ac',0,'Who’s seen','Mrs. Chen','s','From @, in Across the Spider-Verse'],
+['ff dw void f07','ff','dw',-22,'Who crossed','Johnny Storm','ff void','@ → @'],['d dw void el','d','dw',0,'Who crossed','Elektra','d void','@ → @'],['b dw void tvBS','b','dw',22,'Who crossed','Blade','b void','@ → @'],
+['m dw','m','dw',0,'Who visited','Wade','x m','@ → @'],['f tb','f','tb',0,'What arrived','A Fantastic Four ship','f m','@ → @'],
+['A67 iv','A67','iv',0,'Who visited','Miguel O’Hara','A67','In @, at the end of Into the Spider-Verse'],
+['SP ac','SP','ac',-22,'Who’s seen','The Spectacular Spider-Man','SP','From @, in Across the Spider-Verse'],['SU ac','SU','ac',22,'Who’s seen','The Spider-Man from Spider-Man Unlimited','SU','From @, in Across the Spider-Verse'],
+['wi zb tvWI tvZB','wi','tvZB',0,'Same world','The zombie world from What If...? carries on in its own series','zb','@'],
+['x ad','x','ad',12,'Who meets','The X-Men and the Avengers','x m','@ and @'],['f ad','f','ad',-12,'Who meets','The Fantastic Four and the Avengers','f m','@ and @']];
+
 // Heroes to track: name, actor, film ids. A "!" marks a sighting that stays hidden until the Doomsday ending is opened.
 const H=[
 ['Spider-Man','Tom Holland','cw sh iw eg fh vc nw nd'],['Spider-Man','Tobey Maguire','s1 s2 s3 nw'],['Spider-Man','Andrew Garfield','as a2 nw'],['Miles Morales','Shameik Moore','iv ac'],
@@ -500,7 +538,7 @@ $('mini').setAttribute('viewBox',`${X0} ${Y0} ${X1-X0} ${Y1-Y0}`);
 $('mini').innerHTML=Object.keys(U).map(k=>{const a=run(k);return a.length?`<path d="M${a[0].x-60} ${U[k].y}H${a[a.length-1].x+60}" stroke="${col(U[k].c)}" stroke-width="${k==='m'?120:70}" stroke-linecap="round"/>`:''}).join('')+`<rect id="mv" rx="60" fill="var(--ink)" fill-opacity=".08" stroke="var(--ink)" stroke-width="40"/>`;
 $('kinds').innerHTML=Object.keys(KN).map(k=>`<button data-k="${k}" aria-pressed="${!!kinds[k]}"><svg viewBox="0 0 16 16" aria-hidden="true">${KN[k][1]}</svg>${KN[k][0]}</button>`).join('')}
 // Change what the map shows, keeping the same moment in view
-function setKinds(){store.set('mmm-hide',Object.keys(kinds).filter(k=>!kinds[k]).join(''));const near=F.length?F.reduce((m,f)=>Math.abs(f.x-V.x)<Math.abs(m.x-V.x)?f:m):0,t=near?near.y*12+near.mo:0;layout();if(sel&&by[sel]&&!by[sel].v)sel=null,$('panel').hidden=true;if(trk>=0){ti=-1;if(!sights(trk).length)trk=-1}
+function setKinds(){if(rd)endRide();store.set('mmm-hide',Object.keys(kinds).filter(k=>!kinds[k]).join(''));const near=F.length?F.reduce((m,f)=>Math.abs(f.x-V.x)<Math.abs(m.x-V.x)?f:m):0,t=near?near.y*12+near.mo:0;layout();if(sel&&by[sel]&&!by[sel].v)sel=null,$('panel').hidden=true;if(trk>=0){ti=-1;if(!sights(trk).length)trk=-1}
 if(t)V.x=F.reduce((m,f)=>Math.abs(f.y*12+f.mo-t)<Math.abs(m.y*12+m.mo-t)?f:m).x;draw()}
 // Make sure a title, universe or branch is on the map before opening it
 function ensure(id){const need=by[id]?[by[id].kd]:T[id]?[by[T[id][0]].kd]:run(id).length?[]:Object.keys(kinds);if(need.some(k=>!kinds[k])){need.forEach(k=>kinds[k]=1);setKinds()}}
@@ -530,14 +568,10 @@ function draw(){
 let h='',A=last;
 years.forEach((y,i)=>{if(i%2){const x=rs[i][1],e=i+1<rs.length?rs[i+1][1]:last+50;h+=`<rect x="${x}" y="-9000" width="${e-x}" height="18000" fill="var(--band)"/>`}});
 h+='<g id="lines" clip-path="url(#clip)">';
-const nx=by.nw,vy=U.x.y-135,E=(ids,at,s)=>`<g class="edge" data-l="${ids}" data-y="${by[at].y}">${s}</g>`;
+const vy=U.x.y-135;
 // A crossing from a universe's line to a title: straight across if the line runs past it, otherwise along the row and round the corner
-const tie=(ids,src,at,off,ty)=>{const f=by[at],r=run(src);if(!f.v||!r.length)return;const x=f.x+off,y=U[src].y,p=r.filter(q=>q.x<=f.x).pop(),past=src==='m'||r[r.length-1].x>=f.x;ty??=fy(f);h+=E(ids,at,dash(p&&!past?flow(p.x,y,x,ty):`M${x} ${y}V${ty}`,hue(src)))};
-tie('r nw','r','nw',-22);tie('w nw','w','nw',0);tie('s nw vc','s','nw',22);tie('m mo sh','m','mo',0);tie('m vl','m','vl',0);tie('s ac','s','ac',0);
-tie('ff dw void f07','ff','dw',-22,vy);tie('d dw void el','d','dw',0,vy);tie('b dw void tvBS','b','dw',22,vy);tie('m dw','m','dw',0);tie('f tb','f','tb',0);
-tie('A67 iv','A67','iv',0);tie('SP ac','SP','ac',-22);tie('SU ac','SU','ac',22);
-if(by.tvWI.v)h+=E('wi zb tvWI tvZB','tvZB',dash(`M${by.tvWI.x} ${U.wi.y}H${by.tvZB.x}`,hue('zb')));
-if(by.ad.v)h+=E('x ad','ad',dash(flow(A-160,U.x.y,A+12,0),col('xm')))+E('f ad','ad',dash(flow(A-140,U.f.y,A-12,0),col('ff')));
+C.forEach(([ids,src,at,off],i)=>{const f=by[at],r=run(src);if(!f.v||!r.length&&at!=='ad')return;const x=f.x+off,y=U[src].y,p=r.filter(q=>q.x<=f.x).pop(),past=src==='m'||r.length&&r[r.length-1].x>=f.x,ty=ids.includes('void')?vy:fy(f);
+const d=at==='ad'?flow(A-(src==='x'?160:140),y,A+off,0):src==='wi'?`M${by.tvWI.x} ${y}H${f.x}`:p&&!past?flow(p.x,y,x,ty):`M${x} ${y}V${ty}`;h+=`<g class="edge" data-l="${ids}" data-y="${f.y}" data-r="${i}" tabindex="0" role="button" aria-label="${rname(i)}">${dash(d,hue(src==='wi'?'zb':src))}</g>`});
 for(const k in T){const[p,dx,dy,n,s]=T[k],f=by[p],x=f.x,y=fy(f),V=k==='void';if(f.v)h+=`<g class="twig" data-id="${k}" data-l="${k} ${p}" data-y="${f.y}" tabindex="0" role="button" aria-label="${n}, ${s}">${rib(V?`M${x} ${y}V${y+dy}`:`M${x} ${y}C${x+70} ${y} ${x+20} ${y+dy} ${x+dx-20} ${y+dy}H${x+dx}`,'var(--twig)',V?12:4)}<g transform="translate(${x+dx} ${y+dy})">${V?`<circle r="50" fill="var(--bg)"/><circle r="44" fill="var(--twig)"/><circle r="31" fill="none" stroke="var(--bg)" stroke-width="4"/><circle r="17" fill="var(--bg)"/>`:'<circle r="8" fill="var(--bg)" stroke="var(--twig)" stroke-width="5"/>'}</g><text class="lab" x="${x+dx+(V?62:20)}" y="${y+dy+6}">${n}, ${s}</text><rect class="hit" rx="10" x="${x+dx-20}" y="${y+dy-24}" width="270" height="48" fill="transparent"/></g>`}
 for(const k in ext)delete ext[k];
 for(const k in U){const u=U[k],a=run(k),y=u.y;if(!a.length)continue;let x1=a[0].x-38,x2=a[a.length-1].x+38,d;
@@ -553,7 +587,7 @@ h+='<g id="trail"></g>';
 const ps={};F.forEach(f=>{const p=ps[f.u];let sd=f.sd;if(!sd)sd=p&&f.x-p.x<210?-p.s:1;ps[f.u]={x:f.x,s:sd};
 const y=fy(f),X=f.to.length,L=wrap(f.lb.replace('Vol. ','Vol.\u00a0')),o=X?31:f.u==='m'?22:19,ty=sd>0?o+17:-o-(L.length-1)*20-5;
 h+=`<g class="film${sd<0?' up':''}" data-id="${f.id}" data-l="${[f.id,f.u,...f.to].join(' ')}" data-y="${f.y}" transform="translate(${f.x} ${y})" tabindex="0" role="button" aria-label="${f.t}, ${KW[f.kd]}, ${f.y}, ${num(f)}${seen.has(f.id)?', seen':''}"><rect class="hit" x="-38" y="-38" width="76" height="76" rx="18" fill="transparent"/><circle class="ping" r="26" fill="none" stroke="var(--ink)" stroke-width="4"/><g class="st">${X?ring([f.u,...f.to].map(hue),f.kd,seen.has(f.id)):dot(f.kd,seen.has(f.id))}</g><text class="lab" text-anchor="middle">${L.map((l,i)=>`<tspan x="0" y="${ty+i*20}">${l}</tspan>`).join('')}</text><g class="pin"><g>${PIN}</g></g></g>`});
-$('w').innerHTML=h;fel=[...document.querySelectorAll('#w [data-y],#bars [data-y]')];lel=[...document.querySelectorAll('#w [data-l]')];$('sn').textContent=seen.size||'';clip();mark();view()}
+h+='<g id="flags"></g>';$('w').innerHTML=h;fel=[...document.querySelectorAll('#w [data-y],#bars [data-y]')];lel=[...document.querySelectorAll('#w [data-l]')];$('sn').textContent=seen.size||'';clip();mark();view();drawFold()}
 let fel=[],lel=[];
 function ending(A){const bx=A+640,wed=['main','ff','xm','webb','raimi','green','fire','blade'].map(col);
 const X=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="38" fill="var(--bg)"/><circle r="31" fill="var(--ink)"/><path d="M-11-11 11 11M11-11-11 11" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/></g>`,l=(x,y,a,b)=>`<text class="lab" x="${x}" y="${y}" style="font-size:26px;font-weight:800">${a}</text><text class="lab" x="${x}" y="${y+26}" style="font-size:22px">${b}</text>`;
@@ -572,24 +606,28 @@ const box=[],lim=yi===years.length-1?1e9:clipX();
 for(const k of order){const t=tags[k];if(!ext[k]){t.e.style.visibility='hidden';continue}const[a,b0,inside]=ext[k],b=Math.min(b0,lim),x1=a*s+tx,x2=b*s+tx,cy=U[k].y*s+ty;let m=far?'far':'',W1=t.w[m],l=inside?x1:x1-W1-2,ok=b>a&&x2>0&&x1<w+W1&&cy>34&&cy<hh-54&&!(far&&trk>=0);
 if(ok&&l<4){if(!far){m='short';W1=t.w[m]}l=Math.min(Math.max(inside?x1:x1-W1-2,4),x2-W1-24);if(l<4)l=Math.min(4,x2-W1-24);if(x2-x1<W1+60&&l<4)ok=false;if(l<-W1)ok=false}
 if(ok&&(l>w||cy<98&&l<(w<680?290:350)))ok=false;const H1=t.h[m],r=[l,cy-H1/2,l+W1,cy+H1/2];if(ok&&box.some(q=>r[0]<q[2]+3&&r[2]+3>q[0]&&r[1]<q[3]-1&&r[3]-1>q[1]))ok=false;
-if(ok){box.push(r);if(t.m!==m){t.m=m;t.e.className=m+(t.dim?' dim':'')}t.e.style.transform=`translate(${Math.round(l)}px,${Math.round(r[1])}px)`}t.e.style.visibility=ok?'visible':'hidden'}
-let lx=-99;rs.forEach(([e,x])=>{const q=x*s+tx,ok=q-lx>48;if(ok)lx=q;e.style.transform=`translateX(${q}px)`;e.style.visibility=ok?'visible':'hidden'});
+if(ok){box.push(r);if(t.m!==m){t.m=m;t.e.className=m+(t.dim?' dim':'')}t.e.style.transform=`translate(${Math.round(l)}px,${Math.round(r[1])}px)`}t.e.style.visibility=ok?'':'hidden'}
+let lx=-99;rs.forEach(([e,x])=>{const q=x*s+tx,ok=q-lx>48;if(ok)lx=q;e.style.transform=`translateX(${q}px)`;e.style.visibility=ok?'':'hidden'});
 const mv=$('mv');mv.setAttribute('x',V.x-w/2/s);mv.setAttribute('y',V.y-hh/2/s);mv.setAttribute('width',w/s);mv.setAttribute('height',hh/s)})}
 function go(x,y,s,ms=650){cancelAnimationFrame(anim);if(still||!ms){V={x,y,s};return view()}const a={...V},t0=performance.now(),f=t=>{let p=Math.max(0,Math.min(1,(t-t0)/ms));p=p<.5?4*p**3:1-((2-2*p)**3)/2;V={x:a.x+(x-a.x)*p,y:a.y+(y-a.y)*p,s:a.s*(s/a.s)**p};view();if(p<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
 const wide=()=>innerWidth>=680;
 // Centre a point in the part of the screen that the open file leaves free
 function focusOn(x,y,s,ms){const p=$('panel'),on=!p.hidden;go(x+(on&&wide()?p.offsetWidth/2/s:0),y+(on&&!wide()?(p.offsetHeight-40)/2/s:0)-14/s,s,ms)}
-function fitAll(){const w=innerWidth;w<820?go(V.x,(Y0+Y1)/2,Math.max(minS(),(Hh()-80)/(Y1-Y0))):go((X0+X1)/2,(Y0+Y1)/2,minS())}
+function fitAll(){setFold(false,1);const w=innerWidth;w<820?go(V.x,(Y0+Y1)/2,Math.max(minS(),(Hh()-80)/(Y1-Y0))):go((X0+X1)/2,(Y0+Y1)/2,minS())}
 // ---- state on the map
 const clipX=()=>F.filter(f=>f.y<=years[yi]).at(-1).x+44;
 function clip(){const end=yi===years.length-1,y=years[yi];$('cr').setAttribute('width',end?40000:9000+clipX());fel.forEach(e=>e.classList.toggle('off',+e.dataset.y>y));$('yo').textContent=y;$('yr').value=yi;$('yr').setAttribute('aria-valuetext',`${y}, ${F.filter(f=>f.y<=y).length} titles`)}
 const sightsAll=i=>H[i][2].split(' ').filter(k=>open||!k.endsWith('!')).map(k=>by[k.replace('!','')]).sort((a,b)=>a.y-b.y||a.mo-b.mo),sights=i=>i<0?[]:sightsAll(i).filter(f=>f.v);
-function mark(){const T1=sights(trk),ids=T1.map(f=>f.id),cur=trk>=0?ids[ti]:sel,f=by[sel],us=trk>=0?new Set(T1.map(f=>f.u)):f?new Set([f.u,...f.to]):sel?new Set([sel]):null;
+function mark(){const T1=sights(trk),ids=T1.map(f=>f.id),cur=trk>=0?ids[ti]:sel??rd?.at,f=by[sel],us=trk>=0?new Set(T1.map(f=>f.u)):f?new Set([f.u,...f.to]):sel?new Set([sel]):null;
 lel.forEach(e=>{const l=e.dataset.l.split(' '),id=e.dataset.id;let on=true;if(trk>=0)on=e.classList.contains('film')?ids.includes(id):e.classList.contains('uni')&&us.has(id);else if(sel){on=f?id===sel||e.classList.contains('edge')&&l.includes(sel)||us.has(id):l.includes(sel)}
 e.classList.toggle('dim',!on);if(e.classList.contains('film')){e.classList.toggle('pinned',id===cur||ids.includes(id));e.classList.toggle('now',id===cur)}});
 for(const k in tags){const t=tags[k];t.dim=!!us&&!us.has(k)&&!(by[T[sel]?.[0]]?.u===k);t.e.classList.toggle('dim',t.dim)}
 const tr=T1.map((f,i)=>`${i?'L':'M'}${f.x} ${fy(f)}`).join('');
-$('trail').innerHTML=T1.length?stroke(tr,'var(--bg)',12,'stroke-linecap="round"')+stroke(tr,'var(--ink)',6,'stroke-dasharray="1 13" stroke-linecap="round"'):'';hud()}
+$('trail').innerHTML=T1.length?stroke(tr,'var(--bg)',12,'stroke-linecap="round"')+stroke(tr,'var(--ink)',6,'stroke-dasharray="1 13" stroke-linecap="round"'):'';flags(f);hud();foldMark()}
+const flagLeft=f=>f?.to.some(k=>T[k]?.[1]>0);
+// Name the lines an open interchange joins, beside its pin
+function flags(f){const g=$('flags'),a=f&&f.v&&trk<0?f.to.filter(k=>U[k]):[];g.innerHTML=a.length?a.map(k=>`<g data-id="${k}"><rect rx="9" height="32" fill="${hue(k)}" stroke="var(--bg)" stroke-width="4"/><text x="12" y="22" font-size="17" font-weight="700" style="fill:${on(U[k].c)}">${U[k].k}</text></g>`).join(''):'';
+const left=a.length&&flagLeft(f);[...g.children].forEach((e,i)=>{const w=e.lastChild.getComputedTextLength()+24;e.firstChild.setAttribute('width',w);e.setAttribute('transform',`translate(${left?f.x-46-w:f.x+46} ${fy(f)+(i?24+i*37:-54)})`)})}
 let note='';
 function hud(){const s=sights(trk);$('hb').hidden=trk<0;let t;if(trk>=0){const h=H[trk],f=s[ti];t=f?`${f.lb}, ${num(f)} (${ti+1} of ${s.length})`:`${h[0]} (${h[1]}), ${s.length} titles`;$('hn').textContent=ti<0?'Start':'Next'}else t=note||(yi<years.length-1?`${F.filter(f=>f.y<=years[yi]).length} titles by ${years[yi]}`:`${N} titles, ${new Set(F.filter(f=>f.u!=='wi').map(f=>U[f.u].n)).size} universes. Tap a stop to explore.`);if($('say').textContent!==t)$('say').textContent=t}
 // ---- files
@@ -603,35 +641,129 @@ const heroes=f=>H.map((x,i)=>sightsAll(i).includes(f)?`<button class="row" data-
 const spo=t=>open?`<p><b>In Doomsday:</b> ${t}</p><button class="act" data-do="end">See it on the map</button>`:'<button class="act" data-do="open">Show Doomsday spoiler</button>';
 const head=(c,s,t)=>`<div class="hd" style="background:${col(c)};color:${on(c)}"><p>${s}</p><h2 tabindex="-1">${t}</h2><button id="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
 const slug={},ids={};{const mk=(id,s)=>{s=s.toLowerCase().replace(/[’']/g,s.includes('’')?'':'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(ids[s])s+='-'+(by[id]?.y||id.toLowerCase());slug[id]=s;ids[s]=id},fs=ALL.filter(f=>f.kd==='f');fs.forEach(f=>mk(f.id,fs.filter(g=>g.t===f.t).length>1?f.t+' '+f.y:f.t));for(const k in U)mk(k,U[k].n+(k==='xo'?' original':''));for(const k in T)mk(k,'branch '+(T[k][3]==='Unnumbered'?T[k][4]:T[k][3]));ALL.filter(f=>f.kd!=='f').forEach(f=>mk(f.id,f.t))}
-function show(id,o={}){if(!by[id]&&!U[id]&&!T[id])return;stop();ensure(id);const kb=o.focus;if(trk>=0){const j=sights(trk).findIndex(f=>f.id===id);if(j<0)trk=ti=-1;else ti=j}
+function show(id,o={}){if(!by[id]&&!U[id]&&!T[id])return;stop();rd=null;fo=null;$('card').hidden=true;if(fd&&!onFold(id))setFold(false,1);if(!fd)ensure(id);const kb=o.focus;if(trk>=0){const j=sights(trk).findIndex(f=>f.id===id);if(j<0)trk=ti=-1;else ti=j}
 sel=id;note='';const p=$('panel');let h,x,y,s=Math.max(.72,Math.min(V.s,1.15));
-if(by[id]){const f=by[id],a=F[f.i-1],b=F[f.i+1];if(f.y>years[yi]){yi=years.length-1;clip()}x=f.x;y=fy(f);const n=f.to.length;
-h=head(U[f.u].c,f.kd!=='f'?(f.kd==='t'?'Series. ':'')+f.run:id==='f94'?'Made in 1994, never released':MON[f.mo-1]+' '+f.y,f.t)+`<div id="body"><button class="see" data-see="${id}" aria-pressed="${seen.has(id)}">${TICK}<span>${seen.has(id)?'Seen':'Mark as seen'}</span></button><p>${f.n}</p>`;
+if(by[id]){const f=by[id],R=fd?ALL.filter(f=>FU.has(f.u)):F,i=R.indexOf(f),a=R[i-1],b=R[i+1];if(f.y>years[yi]){yi=years.length-1;clip()}x=f.x;y=fy(f);const n=f.to.length;
+h=head(U[f.u].c,(f.kd!=='f'?(f.kd==='t'?'Series. ':'')+f.run:id==='f94'?'Made in 1994, never released':MON[f.mo-1]+' '+f.y)+(fd?`<span class="hu">${U[f.u].n}, ${U[f.u].k}</span>`:''),f.t)+`<div id="body"><button class="see" data-see="${id}" aria-pressed="${seen.has(id)}">${TICK}<span>${seen.has(id)?'Seen':'Mark as seen'}</span></button><p>${f.n}</p>`;
 if(id==='ad')h+=spo('Earth-1438 falls first. Earth-10005 outlasts Earth-1127, then Doom destroys it. Earth-616 and Earth-828 collide, and Doom makes Battleworld. A Tony Stark variant from Earth-1438 crash-lands there.');
-h+=`<h3>Set in</h3>${chip(f.u)}`;if(n)h+=`<h3>Crosses into ${n} other ${n>1?'worlds':'world'}</h3>${f.to.map(chip).join('')}`;const hs=heroes(f);if(hs)h+=`<h3>Heroes in this one</h3>${hs}`;
+h+=`<h3>Set in</h3>${chip(f.u)}`;if(n)h+=`<h3>Crosses into ${n} other ${n>1?'worlds':'world'}</h3>${f.to.map(chip).join('')}`;const hs=heroes(f);if(hs)h+=`<h3>Heroes in this one</h3>${hs}`;h+=toFull(f);
 h+=`</div><div class="pn">${a?`<button data-go="${a.id}"><small>Previous</small>${a.lb}</button>`:''}${b?`<button data-go="${b.id}"><small>Next</small>${b.lb}</button>`:''}</div>`}
-else if(U[id]){const u=U[id],a=runAll(id),vis=ALL.filter(f=>f.to.includes(id)&&f.u!==id);y=u.y;const near=a.filter(f=>f.v).reduce((m,f)=>Math.abs(f.x-V.x)<Math.abs(m.x-V.x)?f:m);x=near.x;if(near.y>years[yi]){yi=years.length-1;clip()}
-h=head(u.c,u.k,u.n)+`<div id="body"><p>${u.d}</p>${u.f?spo(u.f):''}<h3>${a.length===1?'One title':a.length+' titles'} set here${count(a)?`, ${count(a)} seen`:''}</h3>${a.map(fchip).join('')}${vis.length?`<h3>Also touched by</h3>${vis.map(fchip).join('')}`:''}<h3>Where the number comes from</h3><p>${u.s}</p></div>`}
+else if(U[id]){const u=U[id],a=runAll(id),vis=ALL.filter(f=>f.to.includes(id)&&f.u!==id);y=u.y;const near=fd?a[0]:a.filter(f=>f.v).reduce((m,f)=>Math.abs(f.x-V.x)<Math.abs(m.x-V.x)?f:m);x=near.x;if(near.y>years[yi]){yi=years.length-1;clip()}
+h=head(u.c,u.k,u.n)+`<div id="body"><p>${u.d}</p>${u.f?spo(u.f):''}<h3>${a.length===1?'One title':a.length+' titles'} set here${count(a)?`, ${count(a)} seen`:''}</h3>${a.map(fchip).join('')}${vis.length?`<h3>Also touched by</h3>${vis.map(fchip).join('')}`:''}<h3>Where the number comes from</h3><p>${u.s}</p>${toFull()}</div>`}
 else{const t=T[id],f=by[t[0]];if(f.y>years[yi]){yi=years.length-1;clip()}x=f.x+t[1]+60;y=fy(f)+t[2];{const un=t[3]==='Unnumbered',nm=t[4][0].toUpperCase()+t[4].slice(1);h=head('twig',un?'Side branch, no number on screen':nm,un?nm:t[3])+`<div id="body"><p>${t[5]}</p><h3>Seen in</h3>${ALL.filter(f=>f.to.includes(id)).map(fchip).join('')}</div>`}}
-p.innerHTML=h;p.hidden=false;mark();if(kb)p.querySelector('h2').focus({preventScroll:true});if(location.hash.slice(1)!==slug[id])location.hash=slug[id];if(o.move!==false)focusOn(x,y,s,o.ms);beep(id)}
-function hide(){if(sel===null&&$('panel').hidden)return;const id=sel,had=$('panel').contains(document.activeElement);sel=null;$('panel').hidden=true;mark();if(had)(document.querySelector(`.film[data-id="${id}"]`)||map).focus({preventScroll:true});if(location.hash)location.hash=''}
+p.innerHTML=h;p.hidden=false;mark();if(kb)p.querySelector('h2').focus({preventScroll:true});if(location.hash.slice(1)!==slug[id])location.hash=slug[id];if(fd)foldMark();else if(o.move!==false){const g=$('flags').childElementCount&&!wide()?60/s:0;focusOn(x+(flagLeft(by[id])?-g:g),y+g/2,s,o.ms)};beep(id)}
+const toFull=f=>fd?`${f?.fo?`<h3>On the folded map</h3><button class="row" data-fo="${f.fo}"><span>${stops(FO[f.fo].length)} folded here</span>${GO}</button>`:''}<button class="act" data-do="full">See it on the full map</button>`:'';
+function hide(){if(rd)endRide();if(sel===null&&$('panel').hidden)return;const id=sel,k=fo;fo=null;const had=$('panel').contains(document.activeElement);sel=null;$('panel').hidden=true;mark();if(had)((fd?$('fold').querySelector(k==='yard'?'#yard':k?`[data-fo="${k}"]`:`[data-id="${id}"],[data-fo="${by[id]?.fo}"]`)||$('swap'):document.querySelector(`.film[data-id="${id}"]`)||map)).focus({preventScroll:true});if(location.hash)location.hash=''}
 addEventListener('hashchange',()=>{const id=ids[location.hash.slice(1)];if(id){if(id!==sel)show(id)}else if(sel!==null)hide()});
 function reveal(){open=true;yi=years.length-1;const k=sel;draw();if(k)show(k,{move:false});else toEnd()}
-function toEnd(){hideQuiet();mark();const s=Math.max(.3,Math.min(.8,W()/1080,(Hh()-90)/1180));focusOn(last+390,-290,s,900)}
+function toEnd(){setFold(false,1);hideQuiet();mark();const s=Math.max(.3,Math.min(.8,W()/1080,(Hh()-90)/1180));focusOn(last+390,-290,s,900)}
 function reseal(){open=false;draw();if(sel)show(sel,{move:false})}
-$('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='close')hide();else if(b.dataset.do==='open')reveal();else if(b.dataset.do==='end')toEnd();else if(b.dataset.see){const k=b.dataset.see,on=!seen.has(k);setSeen([k],on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Seen':'Mark as seen'}else if(b.dataset.trk){const id=sel;trackHero(+b.dataset.trk,id)}else if(b.dataset.go)show(b.dataset.go,{focus:true})};
+$('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='close')hide();else if(b.dataset.fo)openFold(b.dataset.fo,true);else if(b.dataset.do==='full')setFold(false);else if(b.dataset.do==='open')reveal();else if(b.dataset.do==='end')toEnd();else if(b.dataset.see){const k=b.dataset.see,on=!seen.has(k);setSeen([k],on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Seen':'Mark as seen'}else if(b.dataset.trk){const id=sel;trackHero(+b.dataset.trk,id)}else if(b.dataset.go)show(b.dataset.go,{focus:true})};
 $('kinds').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;stop();if(kinds[k]&&Object.values(kinds).filter(Boolean).length<2)return;kinds[k]=+!kinds[k];setKinds();$('kinds').querySelector(`[data-k=${k}]`).focus({preventScroll:true})};
 addEventListener('storage',e=>{if(e.key==='mmm-seen'){readSeen();draw()}});
 $('tags').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.go)};
+// ---- the folded map: only the titles where universes touch. The runs of titles between them are folded into counts
+let fd=true,fo=null,rd=null,FL=null;
+const FU=new Set([...ALL.filter(f=>f.to.length).flatMap(f=>[f.u,...f.to]),...C.map(c=>c[1])].filter(k=>U[k])),YD=Object.keys(U).filter(k=>!FU.has(k)),FO={};
+for(const k of FU){let i=0;runAll(k).forEach(f=>{if(f.to.length)return i++;f.fo=k+'-'+i;(FO[f.fo]??=[]).push(f)})}
+const onFold=k=>!!T[k]||FU.has(by[k]?.u||k),stops=n=>n+(n===1?' stop':' stops');
+// Where things sit, tall for phones and wide for desktops. Stops: x, y, then the name's offset, side and width. Folds: x, y, and a size if they carry the line's name.
+// l: lines. d: crossings, in the order of C. A new crossing needs a place in both
+const PT={w:390,h:690,p:{'xo-0':[49,27,92,44],df:[24,80,25,0,'s',84],'x-0':[57,131,106,44],'m-0':[171,27,66,44],eg:[180,80,22,5,'s',80],'m-1':[180,128],tvLO:[180,177,24,5,'s',60],'m-2':[180,225],nw:[180,274,24,19,'s',90],'m-3':[180,322],mm:[180,368,24,4,'s',80],'m-4':[180,413],tm:[180,457,24,5,'s',80],'m-5':[180,501],tb:[180,568,24,0,'s',90],'m-6':[180,615],ad:[180,662,24,5,'s',70],
+'w-0':[87,205,112,44],'r-0':[87,334,102,44],'b-0':[86,383,94,44],'d-0':[80,432,76,44],void:[112,494],dw:[24,545,18,23,'s',72],'ff-0':[96,608,92,44],tvWI:[32,658,0,24,'m',70],tvZB:[114,658,0,24,'m',96],
+'SU-0':[245,27,78,44],'SP-0':[337,27,103,44],'A67-0':[312,85,107,44],iv:[348,140,-24,0,'e',80],v:[320,179,90,34],'s-0':[298,230],vc:[298,268,-27,-21,'e',76],mo:[298,343,-22,-15,'e',60],'s-2':[290,416,90,44],ac:[348,448,0,38,'m',80],vl:[298,521,-22,-23,'e',60],'s-3':[298,591],'f-0':[290,637,92,44]},
+l:{xo:'24,27 df',x:'df dw',m:'180,27 ad',s:'298,209 s-3',v:'iv ac'},
+d:['r-0 87,282 176,282','w-0 87,266 176,266','vc 190,268','180,345 mo','180,521 vl','298,448 ac','ff-0 130,608 130,565 122,494','104,432 104,494','b-0 126,383 126,494','180,545 dw','f-0 264,637 264,592 204,592 186,576','348,85 iv','SP-0 385,27 385,455 352,455','SU-0 246,56 374,56 374,441 352,441','tvWI tvZB','dw 24,637 150,637 176,656','f-0 208,637 186,656']},
+// The tightest phones: the top row closes up
+NP={...PT,p:{...PT.p,mm:[180,368,24,4,'s',70],'m-0':[157,27,66,44],'SU-0':[236,27,76,44],'SP-0':[334,27,102,44],'A67-0':[316,85,105,44],eg:[180,80,20,5,'s',80]},d:PT.d.map(s=>s.replace(/385/g,'387').replace('246,56 374,56 374','236,56 378,56 378'))},
+WD={w:1440,h:786,p:{'xo-0':[88,190,136,46],df:[186,190,-10,34,'m',140],'x-0':[600,190,196,36],'m-0':[78,400,104,46],eg:[230,400,0,31,'m',90],'m-1':[320,400],tvLO:[410,400,0,31,'m',90],'m-2':[500,400],nw:[600,400,20,-25,'s',120],'m-3':[690,400],mm:[790,400,0,38,'m',100],'m-4':[899,400],tm:[1008,400,8,31,'s',90],'m-5':[1097,400],tb:[1206,400,0,31,'m',100],'m-6':[1291,400],ad:[1376,400,0,31,'m',90],
+'w-0':[390,622,196,36],'r-0':[390,674,196,36],'b-0':[850,28,150,36],'d-0':[850,80,150,36],void:[1048,80],dw:[1048,190,24,22,'s',160],'ff-0':[850,132,150,36],tvWI:[1210,650,0,31,'m',90],tvZB:[1362,650,0,31,'m',110],
+'SU-0':[690,610,150,36],'SP-0':[718,664,194,36],'A67-0':[106,656,202,36],iv:[270,722,0,31,'m',150],v:[106,722,202,36],'s-0':[370,540,150,36],vc:[520,540,0,38,'m',90],mo:[740,540,0,31,'m',90],'s-2':[940,540],ac:[880,722,-20,27,'e',190],vl:[1140,540,0,31,'m',110],'s-3':[1240,540],'f-0':[1287,300,120,50]},
+l:{xo:'xo-0 df',x:'df dw',m:'m-0 ad',s:'s-0 s-3',v:'v ac'},
+t:{z70:[268,232],z12:[274,258],z13:[280,284],z14:[286,310],z49:[292,336],tva:[446,362],e838:[812,262],e617:[816,292],sin:[820,324],xm2:[974,472,'e'],e65:[944,640],e50:[960,672],e92:[968,704],e42:[960,736],leg:[944,768]},
+d:['r-0 604,674 604,404','w-0 588,622 588,404','vc 520,474 620,474 620,408','740,400 mo','1140,400 vl','880,540 ac','ff-0 1032,132 1032,90','d-0 void','b-0 1048,28 void','1048,400 dw','f-0 1206,300 tb','A67-0 270,656 iv','SP-0 852,664 852,722 ac','SU-0 868,610 868,716','tvWI tvZB','dw 1390,190 1390,396','f-0 1362,300 1362,396']};
+const rname=i=>{const c=C[i];return`Crossing between ${U[c[1]].k} and ${c[2]==='tvZB'?U.zb.k:by[c[2]].lb}`};
+// A path through points, with rounded corners
+const bend=P=>P.map((p,i)=>{if(!i)return'M'+p;const b=P[i+1];if(!b)return'L'+p;const q=u=>{const d=Math.hypot(u[0]-p[0],u[1]-p[1])||1,k=Math.min(14,d/2)/d;return[p[0]+(u[0]-p[0])*k,p[1]+(u[1]-p[1])*k]};return`L${q(P[i-1])}Q${p} ${q(b)}`}).join('');
+const comb=n=>`<svg width="${n*10+6}" height="11" aria-hidden="true"><path d="M0 5.500H${n*10-2}" stroke="var(--twig)" stroke-width="2"/>${Array.from({length:n},(_,i)=>`<circle cx="${i*10+8}" cy="5.500" r="3.500" fill="var(--bg)" stroke="var(--twig)" stroke-width="2"/>`).join('')}</svg>`;
+function drawFold(){if(!fd||!$('fold').clientWidth)return;const vw=$('fold').clientWidth,vh=$('fold').clientHeight-46,big=vw>=1180,L=big?WD:vw<380?NP:PT,w=big?vw:Math.min(vw,560),hh=Math.max(vh,big?700:640),X=x=>+(x*w/L.w).toFixed(1),Y=y=>+(y*hh/L.h).toFixed(1),at=t=>{const p=L.p[t]||t.split(',').map(Number);return[X(p[0]),Y(p[1])]};
+const lw=k=>k==='m'?16:k==='x'||k==='xo'?12:10,hold=document.activeElement?.closest?.('#fm [data-key]')?.dataset.key;let h='';FL={L,at,w,h:hh,big};
+if(L.t)for(const k in L.t){const[a,b]=at(T[k][0]),[x,y]=[X(L.t[k][0]),Y(L.t[k][1])];h+=`<g data-l="${k} ${T[k][0]}">${stroke(`M${a} ${b}C${(a+x)/2} ${b} ${a} ${y} ${x} ${y}`,'var(--twig)',3)}</g>`}
+h+=`<g data-l="void dw">${stroke(`M${at('dw')}Q${big?at('dw'):[at('dw')[0]+10,at('void')[1]]} ${at('void')}`,'var(--bg)',18)+stroke(`M${at('dw')}Q${big?at('dw'):[at('dw')[0]+10,at('void')[1]]} ${at('void')}`,'var(--twig)',8)}</g>`;
+L.d.forEach((s,i)=>{const c=C[i],d=bend(s.split(' ').map(at));h+=`<g data-r="${i}" data-l="${c[0]} ${by[c[2]].u}">${stroke(d,'var(--bg)',11)+stroke(d,hue(c[1]==='wi'?'zb':c[1]),4,'stroke-dasharray="8 5"')}</g>`});
+for(const k in L.l){const d=bend(L.l[k].split(' ').map(at));h+=`<g data-l="${k}" pointer-events="none">${stroke(d,'var(--bg)',lw(k)+6)+stroke(d,hue(k),lw(k),'stroke-linecap="round"')}</g>`}
+h=`<svg id="fg" aria-hidden="true">${h}</svg>`+C.map((c,i)=>`<button class="fcx" data-r="${i}" data-key="r${i}" data-l="${c[0]} ${by[c[2]].u}" aria-label="${rname(i)}"></button>`).join('');
+const pos=(x,y,a='')=>`style="left:${x}px;top:${y}px;${a}"`;
+for(const k in L.p){const p=L.p[k],f=by[k],a=FO[k],u=U[k]?k:k.split('-')[0];let[x,y]=at(k);
+if(k==='void')h+=`<button class="fvo" data-id="void" data-key="void" data-l="void dw" aria-label="The Void, end of time" ${pos(x,y)}>The<br>Void</button>`;
+else if(f){const ex=f.to.filter(q=>T[q]&&!(q==='void'&&k==='dw')).length,lx=p[2]+22,s=seen.has(k);h+=`<button class="fst" data-id="${k}" data-key="${k}" data-l="${[k,f.u,...f.to].join(' ')}" aria-label="${f.t}, ${KW[f.kd]}, ${f.y}, ${num(f)}${s?', seen':''}" ${pos(x,y)}><svg viewBox="-29 -29 58 58" aria-hidden="true">${ring([f.u,...f.to].map(hue),f.kd,s)}</svg><span class="fl ${p[4]}" style="top:${p[3]+22}px;max-width:${p[5]}px;${p[4]==='e'?`right:${44-lx}px;text-align:right;translate:0 -50%`:`left:${lx}px;translate:${p[4]==='m'?'-50%':0} -50%;text-align:${p[4]==='m'?'center':'left'}`}">${f.lb}${ex&&!big?'<br>'+comb(ex):''}</span></button>`}
+else{const n=a?.length,c=a?count(a):0,t=n?c&&c<n?`${c}/${n} seen`:stops(n)+(c?' ✓':''):'',lab=(n?`${U[u].k}: ${stops(n)}${c?`, ${c} seen`:''}. ${n===1?'See it':'See them'}`:`${U[u].k}, ${U[u].n}`);
+if(p[2]){x=Math.max(p[2]/2+2,Math.min(w-p[2]/2-2,x));h+=`<button class="fch" ${n?`data-fo="${k}"`:`data-id="${u}"`} data-key="${k}" data-l="${u} ${k}" aria-label="${lab}" ${pos(x,y,`width:${p[2]}px;height:${p[3]}px;background:${hue(u)};color:${on(U[u].c)}`)}><b>${U[u].k}</b>${t?`<span>${t}</span>`:''}</button>`}
+else h+=`<button class="fpi${c===n?' all':''}" data-fo="${k}" data-key="${k}" data-l="${u} ${k}" aria-label="${lab}" ${pos(x,y)}><span>${t}</span></button>`}}
+if(L.t)for(const k in L.t){const[a,b,e]=L.t[k],x=X(a),y=Y(b);h+=`<button class="ftw${e?' e':''}" data-id="${k}" data-key="${k}" data-l="${k} ${T[k][0]}" ${pos(x,y)}><svg style="position:absolute;${e?'right':'left'}:0;width:16px;height:16px" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5.500" fill="var(--bg)" stroke="var(--twig)" stroke-width="4"/></svg><span>${T[k][3]},${T[k][3]==='Unnumbered'?'<br>':' '}${T[k][4]}</span></button>`}
+const m=$('fm');m.style.cssText=`width:${w}px;height:${hh}px;--fz:${big?14:vw<380?12:13}px;--fc:${big?13:12}px`;m.innerHTML=h+'<div id="fw"></div><i id="here" hidden></i>';C.forEach((c,i)=>{const p=track(i),q=p.getPointAtLength(p.getTotalLength()/2),b=m.querySelector(`.fcx[data-r="${i}"]`);b.style.cssText=`left:${q.x}px;top:${q.y}px`});if(hold)m.querySelector(`[data-key="${hold}"]`)?.focus({preventScroll:true});
+$('yard').innerHTML=`<svg viewBox="0 0 ${YD.length*4} 60" preserveAspectRatio="none" aria-hidden="true">${YD.map((k,i)=>`<path d="M${i*4+1.500} ${i%3*7+6}V${54-i%2*9}" stroke="${hue(k)}" stroke-width="2.600"/>`).join('')}</svg><span>${YD.length} universes not linked on this map</span>${GO}`;foldMark()}
+// Light what's open, and slide the map so the panel doesn't cover it
+function foldMark(){if(!fd||!FL)return;const f=by[sel],us=f?new Set([f.u,...f.to,...C.filter(c=>c[2]===sel).map(c=>c[1])]):null,own=f?.fo||sel||fo||rd?.key,m=$('fm'),nb=new Set(U[sel]?C.flatMap(c=>{const v=by[c[2]].u;return c[1]===sel?[v]:v===sel?[c[1]]:[]}):[]);
+m.querySelectorAll('[data-l]').forEach(e=>{const l=e.dataset.l.split(' '),id=e.dataset.key;e.classList.toggle('dim',!!sel&&!(f?id===sel||(e.dataset.r?l.includes(sel):e.classList.contains('fst')?C.some(c=>c[0].split(' ').includes(sel)&&c[0].split(' ').includes(id)):us.has(l[0])&&!(e.tagName==='g'&&T[l[0]]&&l[1]!==sel)):l.includes(sel)||nb.has(l[0])));e.classList.toggle('now',!!own&&id===own);if(e.dataset.fo)e.setAttribute('aria-expanded',e.dataset.fo===fo)});
+// Name the side branches an open stop leads to, where there's no room for them at rest
+const tw=f&&!FL.big&&!f.fo?f.to.filter(k=>T[k]&&!(k==='void'&&sel==='dw')):[],p0=tw.length&&FL.at(sel);$('fw').innerHTML=tw.map(k=>`<span>${T[k][3]}, ${T[k][4]}</span>`).join('');if(p0)$('fw').style.cssText=p0[0]>FL.w*.6?`right:${FL.w-p0[0]-20}px;top:${p0[1]+58}px;text-align:right`:`left:${p0[0]+(p0[0]<60?32:30)}px;top:${p0[1]+20}px`;
+const pn=$('panel'),K=$('card'),S=$('fs'),B=$('fold').style,key=f?.fo||(T[sel]&&!FL.L.p[sel]&&!FL.L.t?.[sel]?T[sel][0]:sel)||fo,was=[S.scrollLeft,S.scrollTop],W2=wide();
+// The panel and the card take their own space. What's left of the map scrolls
+B.paddingRight=!pn.hidden&&W2?pn.offsetWidth+28+'px':'';B.paddingBottom=!pn.hidden&&!W2?pn.offsetHeight+14+'px':!K.hidden?K.offsetHeight+(innerWidth<1100?16:0)+'px':'';$('yard').hidden=!pn.hidden&&!W2||!K.hidden;
+const q=k=>FL.L.p[k]?FL.at(k):FL.L.t?.[k]?FL.at(FL.L.t[k].slice(0,2).join()):null,a=!pn.hidden&&key?q(key)||(U[key]?q(key+'-0'):null):null,h=S.clientHeight,w=S.clientWidth;let to=was;
+if(rd){const[y0,y1]=ends(rd.i).map(p=>p[1]).sort((x,y)=>x-y),t=S.scrollTop,g=y1>t+h-40?y1-h+44:y0<t+40?y0-44:t;to=[0,Math.max(rd.pt[1]-h+32,Math.min(rd.pt[1]-28,g))]}
+else if(a){const all=[a,...(f?C.map((c,i)=>c[2]===sel?FL.at(FL.L.d[i].split(' ')[0]):null).filter(Boolean).concat(f.to.filter(k=>FL.L.t?.[k]&&!FL.L.t[k][2]).map(k=>{const p=q(k);return[p[0]+185,p[1]]})):[])],xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),lo=Math.max(...ys),low=h-(tw.length?(p0[0]>FL.w*.6?74:30)+tw.length*27:40),r=Math.max(...xs);
+to=[W2?(r-Math.min(...xs)<w-60?r:a[0])-w+60:0,(lo-Math.min(...ys)<low-50&&!tw.length?lo:Math.max(a[1],Math.min(lo,a[1]+low/2)))-low]}
+S.scrollLeft=to[0];S.scrollTop=to[1];const dx=S.scrollLeft-was[0],dy=S.scrollTop-was[1];if(!still&&(dx||dy))m.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});stick()}
+// A lit line's name stays at the top edge when its own place has slid off
+function stick(){if(!FL)return;const m=$('fm'),t=$('fs').scrollTop,st=[];m.querySelectorAll('.fch').forEach(e=>{const k=e.dataset.key,p=FL.L.p[k],y=FL.at(k)[1],top=t+p[3]/2+5,x=e.offsetLeft,go=t>0&&sel&&y<top&&!e.classList.contains('dim')&&!st.some(q=>Math.abs(q[0]-x)<(q[1]+p[2])/2);if(go)st.push([x,p[2]]);e.style.top=(go?top:y)+'px';e.style.zIndex=go?2:''});m.querySelectorAll('.fpi').forEach(e=>{const y=e.offsetTop-t;e.style.visibility=st.length&&y<62&&st.some(q=>Math.abs(q[0]-e.offsetLeft)<40)?'hidden':''})}
+function openFold(k,kb){if(fo===k&&!kb)return hide();if(rd)endRide();const a=FO[k],u=U[k.split('-')[0]],key=k.split('-')[0];sel=null;fo=k;if(location.hash)location.hash='';const y0=a[0].y,y1=a.at(-1).y,c=count(a);
+$('panel').innerHTML=head(u.c,u.k,stops(a.length))+`<div id="body"><p>${y0===y1?y0:`${y0} to ${y1}`}, on the ${u.n} line${c?`. ${c} seen`:''}.</p><div>${a.map((f,i)=>`<button class="row un" data-go="${f.id}"><svg viewBox="-12 -100 24 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 ${i?-120:0}V${i<a.length-1?120:0}" stroke="${col(u.c)}" stroke-width="10" stroke-linecap="round"/><g transform="scale(.7)">${dot(f.kd,seen.has(f.id))}</g></svg><span>${f.t}</span>${when(f)}</button>`).join('')}</div><h3>The line</h3>${chip(key)}</div>`;
+$('panel').hidden=false;mark();if(kb)$('panel').querySelector('h2').focus({preventScroll:true})}
+function openYard(kb){if(rd)endRide();sel=null;fo='yard';if(location.hash)location.hash='';$('panel').innerHTML=head('twig','In the yard',`${YD.length} universes not linked on this map`)+`<div id="body"><p>None of these connects to another line on this map. Pick one to find it on the full map.</p>${YD.map(chip).join('')}</div>`;$('panel').hidden=false;mark();if(kb)$('panel').querySelector('h2').focus({preventScroll:true})}
+function swap(){document.body.classList.toggle('fold',fd);$('swap').innerHTML=`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${fd?'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5':'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'}"/></svg>${fd?'Full map':'Fold map'}`;$('swap').setAttribute('aria-label',fd?`Full map, all ${ALL.length} titles`:'Fold map, only the titles this map connects');$('sub').textContent=fd?`${ALL.filter(f=>f.to.length).length} titles where universes touch`:'Every title, in release order'}
+// Change maps, keeping what's open. "bare" leaves the camera to the caller
+function setFold(v,bare){if(v===fd)return;stop();const r=rd,k=sel;if(rd)endRide();fd=v;if(fo){fo=null;$('panel').hidden=true}if(v)trk=ti=-1;swap();if(v)drawFold();else measure();if(bare)return;
+if(r)ride(r.i,r.end,1);else if(k&&(!v||onFold(k)))show(k);else{if(k)hide();mark();if(!v){V={x:V.x,y:-40,s:Math.max(minS(),.24)};go((by.nw.v?by.nw:F[Math.floor(N*.75)]).x+(W()<600?50:-30),-30,W()<600?.72:.8,1000)}}}
+$('swap').onclick=()=>setFold(!fd);
+$('yard').onclick=e=>fo==='yard'?hide():openYard(!e.detail);
+$('fs').onscroll=stick;
+$('fs').onclick=e=>{const b=e.target.closest('button:not(.fcx)');if(b)return b.dataset.fo?openFold(b.dataset.fo,!e.detail):sel===b.dataset.id?hide():show(b.dataset.id,{focus:!e.detail});const x=e.target.dataset.r;if(x&&!e.detail)return rideKey(+x);const c=near(e.clientX,e.clientY);c?ride(...c):hide()};
+// ---- riding a crossing
+const edge=i=>document.querySelector(`${fd?'#fg':'#w'} [data-r="${i}"]`),track=i=>edge(i)?.querySelector('path'),ends=i=>{const p=track(i),n=p.getTotalLength(),a=p.getPointAtLength(0),b=p.getPointAtLength(n);return[[a.x,a.y],[b.x,b.y]]};
+// The crossing under a finger, and the end furthest from it
+function near(x,y){let m=fd||V.s>=FAR?22:7,o=null;for(let i=0;i<C.length;i++){const e=edge(i);if(!e||e.classList.contains('off'))continue;const p=track(i),n=p.getTotalLength(),k=p.getScreenCTM(),st=Math.max(4,6/k.a);for(let t=0;t<=n;t+=st){const q=p.getPointAtLength(t),d=Math.hypot(q.x*k.a+k.e-x,q.y*k.d+k.f-y);if(d<m){m=d;o=[i,t<n/2?1:0]}}}return o}
+function ride(i,end,quick){if(!fd){if(!edge(i))ensure('all');if(edge(i).classList.contains('off'))yi=years.length-1,clip()}
+const c=C[i],e=ends(i),was=sel,back=rd?.i===i?1-rd.end:was===c[2]?0:was===c[1]?1:undefined;end=back!==undefined&&!quick?back:end??1;hideQuiet();trk=ti=-1;
+const V0=c[0].includes('void')&&end,src=c[1],r=run(src),pt=e[end];let key=null,name,at=null;
+if(end){key=V0?'void':c[2];at=V0?null:c[2];name=V0?'The Void':`${by[c[2]].lb}, ${num(by[c[2]])}`}else{if(fd){const t=FL.L.d[i].split(' ')[0];key=FL.L.p[t]?t:FL.L.l[src]?null:src+'-0'}else at=r.find(f=>Math.abs(f.x-pt[0])<2&&fy(f)===pt[1])?.id;name=by[key||at]?`${by[key||at].lb}, ${num(by[key||at])}`:`${U[src].k}, ${U[src].n}`}
+rd={i,end,key,at,pt};const K=$('card'),us=c[6].split(' '),fill=g=>{let n=0;return c[7].replace(/@/g,()=>g(us[n++]))},no=k=>U[k]?.n||'The Void',line=fill(k=>`<b>${sw(U[k]?.c||'twig')}${no(k)}</b>`).replace('→','<span role="img" aria-label="to">→</span>');
+K.innerHTML=`<p>${c[4]}</p><h2>${c[5]}</h2><p class="ro">${line}</p><div><button id="cx" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="bk">Ride back</button></div>`;K.hidden=false;
+$('live').textContent=`You’re at ${name}. ${c[4]}: ${c[5]}. ${fill(no).replace('→','to')}.`;
+if(fd){K.style.left=K.style.top='';mark();return land(quick)}
+// On the full map, keep both ends in view when they fit and the card off them: try each corner, then nudge the map
+const w=W(),hh=Hh(),cw=K.offsetWidth,ch=K.offsetHeight,o=e[1-end],top=wide()?104:100,gap=wide()?14:10,bot=hh-ch-gap,fits=z=>Math.abs(o[0]-pt[0])*z<w-150&&Math.abs(o[1]-pt[1])*z<bot-top-90;let S=Math.max(.72,Math.min(V.s,1.1)),pick;if(!fits(S)&&fits(.58))S=.58;
+const m=fits(S)?[(pt[0]+o[0])/2,(pt[1]+o[1])/2]:pt,vx=m[0],vy=m[1]-((top+bot)/2-hh/2+10)/S,scr=(p,d)=>[(p[0]-Math.max(X0-150,Math.min(X1+150,vx)))*S+w/2,(p[1]-Math.max(Y0,Math.min(Y1,vy+d/S)))*S+hh/2-10];
+for(const d of[0,60,-60,120,-120,180,-180,240])for(const[x,y]of[[gap,bot],[w-cw-gap-60,bot],[w-cw-gap,top],[gap,top]]){const a=scr(pt,d),b=scr(o,d);if(!pick&&x>=0&&a[1]>60&&a[1]<hh-20&&[a,b].every(p=>p[0]<x-26||p[0]>x+cw+26||p[1]<y-26||p[1]>y+ch+26))pick=[x,y,d]}
+const[px,py,d]=pick||[gap,bot,0];K.style.left=px+'px';K.style.top=py+'px';go(vx,vy+d/S,S,quick?0:Math.min(1500,800+Math.hypot(o[0]-pt[0],o[1]-pt[1])/4));
+mark();land(quick)}
+// By keyboard, step into the card. Closing it returns to the crossing
+function rideKey(i){ride(i);$('card').querySelector('.bk').focus({preventScroll:true})}
+// A dot runs the crossing, then the landing place is ringed
+function land(quick){edge(rd.i).classList.add('rid');const{i,end,key,pt}=rd,p=track(i),n=p.getTotalLength(),my=rd,done=()=>{if(rd!==my)return;const h=$('here');if(fd&&!key){h.style.left=pt[0]+'px';h.style.top=pt[1]+'px';h.hidden=false}if(!fd)$('trail').innerHTML=rd.at?'':`<circle cx="${pt[0]}" cy="${pt[1]}" r="32" fill="none" stroke="var(--ink)" stroke-width="6"/><g transform="translate(${pt[0]} ${pt[1]})">${PIN}</g>`};if(still||quick)return done();
+const g=fd?$('fg'):$('trail'),e=document.createElementNS('http://www.w3.org/2000/svg','circle');e.setAttribute('r',fd?8:13);e.setAttribute('fill','var(--ink)');e.setAttribute('stroke','var(--bg)');e.setAttribute('stroke-width',3);g.append(e);const t0=performance.now(),ms=fd?650:Math.min(1500,800+n/4),f=t=>{let q=Math.max(0,Math.min(1,(t-t0)/ms));q=q<.5?4*q**3:1-((2-2*q)**3)/2;if(rd!==my||!e.isConnected)return e.remove();const o=p.getPointAtLength(n*(end?q:1-q));e.setAttribute('cx',o.x);e.setAttribute('cy',o.y);if(q<1)requestAnimationFrame(f);else{e.remove();done()}};requestAnimationFrame(f)}
+function endRide(){const had=$('card').contains(document.activeElement),i=rd?.i;rd=null;document.querySelectorAll('.rid').forEach(e=>e.classList.remove('rid'));$('card').hidden=true;$('live').textContent='';if($('here'))$('here').hidden=true;mark();if(had)(fd?$('fm').querySelector(`.fcx[data-r="${i}"]`):edge(i))?.focus({preventScroll:true})}
+$('card').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cx')endRide();else e.detail?ride(rd.i):rideKey(rd.i)};
 // ---- hero tracking
-function trackHero(i,at){stop();hideQuiet();if(!sights(i).length)sightsAll(i).forEach(f=>ensure(f.id));trk=i;ti=sights(i).findIndex(f=>f.id===at);yi=years.length-1;clip();mark();const s=sights(i),xs=s.map(f=>f.x),ys=s.map(fy),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);go((a+b)/2,(c+d)/2-20,Math.max(minS(),Math.min(.9,(W()-60)/(b-a+240),(Hh()-150)/(d-c+260))),900);beep('t')}
-function hideQuiet(){sel=null;$('panel').hidden=true;if(location.hash)location.hash=''}
+function trackHero(i,at){stop();setFold(false,1);hideQuiet();if(!sights(i).length)sightsAll(i).forEach(f=>ensure(f.id));trk=i;ti=sights(i).findIndex(f=>f.id===at);yi=years.length-1;clip();mark();const s=sights(i),xs=s.map(f=>f.x),ys=s.map(fy),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);go((a+b)/2,(c+d)/2-20,Math.max(minS(),Math.min(.9,(W()-60)/(b-a+240),(Hh()-150)/(d-c+260))),900);beep('t')}
+function hideQuiet(){sel=fo=null;if(rd)endRide();$('panel').hidden=true;if(location.hash)location.hash=''}
 function sight(d){const s=sights(trk);ti=ti<0?(d>0?0:s.length-1):(ti+d+s.length)%s.length;hideQuiet();mark();const f=s[ti];focusOn(f.x,fy(f),Math.max(.72,Math.min(V.s,1.1)),750);beep('s')}
 $('hn').onclick=()=>sight(1);$('hp').onclick=()=>sight(-1);$('hx').onclick=()=>{trk=ti=-1;mark()};
 let ac;function beep(k){if(!snd)return;try{ac=ac||new AudioContext;ac.resume();(k==='s'||k==='t'?[880,880,1320]:[660]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.setValueAtTime(0,t+.07);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.08)})}catch{}}
 // ---- pan, fling, pinch, tap
 const P=new Map();let moved=0,pd=0,vel=[0,0],pt=0,lt=0;
-const tap=(t,x,y)=>{const g=t?.closest?.('#seal,#battle,[data-id]'),n=performance.now();if(!g){if(n-lt<320&&x!==undefined){lt=0;return zoomTo(1.8,x,y)}lt=n;return hide()}if(g.id==='seal')reveal();else if(g.id==='battle')show('ad',{move:false});else show(g.dataset.id,{focus:x===undefined})};
+const tap=(t,x,y)=>{const g=t?.closest?.('#seal,#battle,[data-id],.edge'),n=performance.now();if(g?.dataset.r&&x===undefined)return rideKey(+g.dataset.r);if(!g||g.dataset.r){const c=near(x,y);if(c)return ride(...c);if(n-lt<320&&x!==undefined){lt=0;return zoomTo(1.8,x,y)}lt=n;return hide()}if(g.id==='seal')reveal();else if(g.id==='battle')show('ad',{move:false});else show(g.dataset.id,{focus:x===undefined})};
 map.addEventListener('pointerdown',e=>{if(e.button)return;stop();cancelAnimationFrame(anim);map.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;else moved=99;pd=0;vel=[0,0];pt=e.timeStamp;map.classList.add('drag')});
 map.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY],dx=n[0]-o[0],dy=n[1]-o[1],dt=Math.max(1,e.timeStamp-pt);pt=e.timeStamp;vel=[vel[0]*.6+dx/dt*.4,vel[1]*.6+dy/dt*.4];moved+=Math.abs(dx)+Math.abs(dy);P.set(e.pointerId,n);V.x-=dx/P.size/V.s;V.y-=dy/P.size/V.s;
 if(P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d;vel=[0,0]}view()});
@@ -644,30 +776,30 @@ function zoomTo(k,cx,cy){go(...anchor(k,cx,cy),300)}
 function zoomMid(k){const r=map.getBoundingClientRect(),p=$('panel'),on=!p.hidden;zoomTo(k,r.left+(W()-(on&&wide()?p.offsetWidth:0))/2,r.top+(Hh()-(on&&!wide()?p.offsetHeight:0))/2)}
 map.addEventListener('wheel',e=>{e.preventDefault();stop();cancelAnimationFrame(anim);const d=e.deltaY*(e.deltaMode?18:1);zoom(Math.exp(-Math.max(-120,Math.min(120,d))*(e.ctrlKey?.01:.0018)),e.clientX,e.clientY)},{passive:false});
 map.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();go(V.x+d[0]*200/V.s,V.y+d[1]*150/V.s,V.s,200)}else if((e.key==='Enter'||e.key===' ')&&e.target!==map){e.preventDefault();tap(e.target)}});
-map.addEventListener('focusin',e=>{const f=by[e.target.dataset?.id];if(f&&e.target.matches(':focus-visible')&&!P.size&&$('panel').hidden)go(f.x,fy(f),Math.max(.72,V.s),250)});
-addEventListener('keydown',e=>{if($('dlg').open||e.metaKey||e.ctrlKey||e.altKey||e.target.type==='range')return;if(e.key==='Escape'){if(sel!==null)hide();else if(trk>=0)$('hx').click()}else if(e.key==='+'||e.key==='=')zoomMid(1.5);else if(e.key==='-')zoomMid(1/1.5);else if(e.key==='0')fitAll();else if(e.key==='/'){e.preventDefault();dlg('find')}});
+map.addEventListener('focusin',e=>{const f=by[e.target.dataset?.id];if(f&&e.target.matches(':focus-visible')&&!P.size&&$('panel').hidden)go(f.x,fy(f),Math.max(.72,V.s),250);else if(e.target.dataset?.r&&e.target.matches(':focus-visible')&&!P.size&&$('panel').hidden){const p=ends(+e.target.dataset.r)[1];go(...p,Math.max(.72,V.s),250)}});
+addEventListener('keydown',e=>{if($('dlg').open||e.metaKey||e.ctrlKey||e.altKey||e.target.type==='range')return;if(e.key==='Escape'){if(sel!==null||fo||rd)hide();else if(trk>=0)$('hx').click()}else if(e.key==='+'||e.key==='='||e.key==='-'){if(!fd)zoomMid(e.key==='-'?1/1.5:1.5)}else if(e.key==='0')fitAll();else if(e.key==='/'){e.preventDefault();dlg('find')}});
 $('zin').onclick=()=>zoomMid(1.5);$('zout').onclick=()=>zoomMid(1/1.5);$('fit').onclick=()=>{stop();hide();fitAll()};
 const mp=e=>{if(e.type==='pointermove'&&!e.buttons)return;stop();const r=$('mini').getBoundingClientRect();cancelAnimationFrame(anim);V.x=X0+(e.clientX-r.left)/r.width*(X1-X0);V.y=Y0+(e.clientY-r.top)/r.height*(Y1-Y0);view()};
 $('mini').addEventListener('pointerdown',mp);$('mini').addEventListener('pointermove',mp);
 // ---- years
 const yx=()=>F.filter(f=>f.y===years[yi]).at(-1);
 function stop(){if(!play)return;clearInterval(play);play=0;$('play').setAttribute('aria-pressed',false);$('play').setAttribute('aria-label','Play the timeline')}
-const clear=()=>{trk=ti=-1;sel=null;note='';$('panel').hidden=true;if(location.hash)location.hash='';mark()};
+const clear=()=>{setFold(false,1);if(rd)endRide();trk=ti=-1;sel=fo=null;note='';$('panel').hidden=true;if(location.hash)location.hash='';mark()};
 $('yr').oninput=e=>{stop();yi=+e.target.value;clip();clear();const s=V.s;go(yx().x-W()*.22/s,V.y,s,250)};
-$('play').onclick=()=>{if(play)return stop();if(yi===years.length-1)yi=0;clip();clear();const s=Math.max(minS(),Math.min(.5,(Hh()-80)/2050));const t=()=>{clip();hud();go(yx().x-W()*.2/s,-40,s,700);if(yi===years.length-1)return stop();yi++};play=setInterval(t,900);t();$('play').setAttribute('aria-pressed',true);$('play').setAttribute('aria-label','Pause the timeline')};
+$('play').onclick=()=>{if(play)return stop();setFold(false,1);if(yi===years.length-1)yi=0;clip();clear();const s=Math.max(minS(),Math.min(.5,(Hh()-80)/2050));const t=()=>{clip();hud();go(yx().x-W()*.2/s,-40,s,700);if(yi===years.length-1)return stop();yi++};play=setInterval(t,900);t();$('play').setAttribute('aria-pressed',true);$('play').setAttribute('aria-label','Pause the timeline')};
 // ---- search, heroes and guide
 let tab='find';
 const kr=(s,t)=>`<div class="kr"><svg viewBox="-60 -35 120 70" aria-hidden="true">${s}</svg><span>${t}</span></div>`;
 function list(){const s=tab==='find';$('q').hidden=!s;$('dt').hidden=s;$('dt').textContent=s?'Search':tab==='track'?'Track a hero':tab==='seen'?'What I’ve seen':'Guide';let h='';
-if(s){const q=$('q').value.trim().toLowerCase();const top=q?ALL.filter(f=>f.t.toLowerCase().includes(q)).sort((a,b)=>b.t.toLowerCase().startsWith(q)-a.t.toLowerCase().startsWith(q)):[];if(top.length)h+='<h3>Title matches</h3>'+top.map(f=>`<button class="row" data-go="${f.id}">${sw(U[f.u].c)}<span>${f.t}</span>${when(f)}</button>`).join('');for(const k in U){const u=U[k],hit=(u.n+' '+u.k+' '+u.d).toLowerCase().includes(q),a=runAll(k).filter(f=>!top.includes(f)).filter(f=>hit||(f.t+' '+f.y+' '+f.n+' '+H.filter(x=>x[2].split(' ').includes(f.id)).map(x=>x[0]+' '+x[1]).join(' ')).toLowerCase().includes(q));if(a.length)h+=`<h3>${sw(u.c)}<span>${u.n} <small>${u.k}</small></span></h3>`+a.map(f=>`<button class="row" data-go="${f.id}"><span>${f.t}</span>${when(f)}</button>`).join('')}h=h||'<p>No matches. Try a title, a hero or an Earth number.</p>'}
+if(s){const q=$('q').value.trim().toLowerCase(),qs=q.replace(/[^a-z0-9]/g,''),loose=qs&&new RegExp('(^|[^a-z0-9])'+[...qs].join('[^a-z0-9]*')),has=t=>{t=t.toLowerCase();return t.includes(q)||loose&&loose.test(t)};const top=q?ALL.filter(f=>has(f.t)).sort((a,b)=>b.t.toLowerCase().startsWith(q)-a.t.toLowerCase().startsWith(q)):[];if(top.length)h+='<h3>Title matches</h3>'+top.map(f=>`<button class="row" data-go="${f.id}">${sw(U[f.u].c)}<span>${f.t}<small>${U[f.u].k}</small></span>${when(f)}</button>`).join('');for(const k in U){const u=U[k],hit=has(u.n+' '+u.k+' '+u.d),a=runAll(k).filter(f=>!top.includes(f)).filter(f=>hit||has(f.t+' '+f.y+' '+f.n+' '+H.filter(x=>x[2].split(' ').includes(f.id)).map(x=>x[0]+' '+x[1]).join(' ')));if(a.length)h+=`<h3>${sw(u.c)}<span>${u.n} <small>${u.k}</small></span></h3>`+a.map(f=>`<button class="row" data-go="${f.id}"><span>${f.t}</span>${when(f)}</button>`).join('')}h=h||'<p>No matches. Try a title, a hero or an Earth number.</p>'}
 else if(tab==='track')h='<p>Pick a hero to see everything they appear in, cameos included. Each dot is a title, coloured by universe.</p>'+H.map((x,i)=>{const s=sightsAll(i);return`<button class="row" data-trk="${i}"><span>${x[0]}<small>${x[1]}, ${s.length} titles</small></span><span class="dots" aria-hidden="true">${s.map(f=>`<i style="background:${col(U[f.u].c)}"></i>`).join('')}</span></button>`}).join('');
 else if(tab==='seen'){const bar=(n,a)=>`<div class="pr"><span>${n}</span><i><b style="width:${100*count(a)/a.length}%"></b></i><span>${count(a)} of ${a.length}</span></div>`,row=f=>`<button class="row" data-see="${f.id}" aria-pressed="${seen.has(f.id)}">${TICK}<span>${f.t}</span>${when(f)}</button>`,nxt=runAll('m').filter(f=>!seen.has(f.id)).slice(0,3);
 h=`<div class="big"><b>${seen.size}</b> of ${ALL.length} titles seen</div>${Object.keys(KN).map(k=>bar(KN[k][0],ALL.filter(f=>f.kd===k))).join('')}`;
 if(seen.size&&nxt.length)h+='<h3>Next in the main MCU</h3>'+nxt.map(fchip).join('');
 for(const k in U){const a=runAll(k),all=count(a)===a.length;h+=`<h3>${sw(U[k].c)}<span>${U[k].k} <small>${U[k].n}</small></span><button class="all" data-all="${k}">${all?'Clear':a.length>1?'Mark all':'Mark'}</button></h3>`+a.map(row).join('')}
 h+=`<h3>Move to another device</h3><p>Your list is saved in this browser only. Copy this code, then paste it here on the other device.</p><textarea id="code" aria-label="Your list as a code" spellcheck="false" autocapitalize="off">${seen.size?'seen:'+[...seen].join(','):''}</textarea><button class="act" data-do="copy">Copy code</button><button class="act" data-do="load">Add titles from code</button><p id="cm" role="status"></p>`}
-else h=kr(rib('M-70 0H70',col('main'),20),'<b>A line</b> is one universe, with its titles in release order. Tap its name tag for more.')+kr(rib('M-70 0H70',col('main'),20)+`<g transform="translate(-34 0)">${dot('f')}</g>${dot('t')}<g transform="translate(34 0)">${dot('s')}</g>`,'<b>A round stop</b> is a film, <b>a square</b> is a series and <b>a diamond</b> is a special, short, TV film or home-video film.')+kr(rib('M-70 0H70',col('main'),20)+dot('f',1),'<b>A filled stop with a tick</b> is one you’ve marked as seen.')+kr(rib('M-70 0H70',col('main'),20)+ring(['main','raimi','webb','ssu'].map(col)),'<b>An interchange</b> is a title that touches other universes. Each colour in the ring is one of them.')+kr(dash('M-60 0H60',col('webb')),'<b>A dashed line</b> shows who crossed, and where to.')+kr(`<g transform="translate(0 32) scale(.8)">${PIN}</g>`,'<b>A pin</b> is the open title, or a sighting of the hero you’re tracking.')
-+`<h3>Moving around</h3><p>Drag to move. Pinch, scroll or double-tap to zoom. On a keyboard: arrows, plus, minus, 0 for everything, slash to search.</p><h3>What’s included</h3><p>${ALL.length} titles through December 2026: ${ALL.filter(f=>f.kd==='f').length} films, ${ALL.filter(f=>f.kd==='t').length} series, and ${ALL.filter(f=>f.kd==='s').length} One-Shots, specials, TV films and home-video films. A series is one stop, placed at its premiere, however many seasons it ran.</p><p>Left out: documentaries, motion comics, trailers and other promos, toy tie-in shorts, unaired pilots, and comics imprints such as Men in Black and Kingsman.</p><p>Some Earth numbers are used on screen. Many come from Marvel reference books and fan databases. Each universe’s page says which.</p><h3>Settings</h3><button class="act" data-do="snd">Tracker sound: ${snd?'on':'off'}</button>${open?'<button class="act" data-do="seal">Hide the Doomsday ending</button>':''}<p>An unofficial fan project. Not made by or connected with Marvel, Disney or Sony.</p>`;
+else h=kr(rib('M-70 0H70',col('main'),20),'<b>A line</b> is one universe, with its titles in release order. Tap its name tag for more.')+kr(rib('M-70 0H70',col('main'),20)+`<g transform="translate(-34 0)">${dot('f')}</g>${dot('t')}<g transform="translate(34 0)">${dot('s')}</g>`,'<b>A round stop</b> is a film, <b>a square</b> is a series and <b>a diamond</b> is a special, short, TV film or home-video film.')+kr(rib('M-70 0H70',col('main'),20)+dot('f',1),'<b>A filled stop with a tick</b> is one you’ve marked as seen.')+kr(rib('M-70 0H70',col('main'),20)+ring(['main','raimi','webb','ssu'].map(col)),'<b>An interchange</b> is a title that touches other universes. Each colour in the ring is one of them.')+kr(dash('M-60 0H60',col('webb')),'<b>A dashed line</b> is where two universes touch. Tap one to ride it to the other end and see what links them.')+kr(rib('M-70 0H70',col('main'),20)+'<rect x="-34" y="-15" width="68" height="30" rx="15" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">4 stops</text>','<b>A fold</b> is a run of titles with no crossing on this map. Tap it to see them.')+kr(`<g transform="translate(-46 0) scale(1.7) translate(0 -5.500)">${comb(5)}</g>`,'<b>A row of small rings</b> counts the side branches a title visits. Open the title for their names.')+kr(`<g transform="translate(0 32) scale(.8)">${PIN}</g>`,'<b>A pin</b> is the open title, or a sighting of the hero you’re tracking.')
++`<h3>Moving around</h3><p>The map opens folded, showing only the titles it connects. The button at the top opens the full map, with the years and filters, and folds it again. On the full map, drag to move. Pinch, scroll or double-tap to zoom. On a keyboard: arrows, plus, minus, 0 for everything, slash to search.</p><h3>What’s included</h3><p>${ALL.length} titles through December 2026: ${ALL.filter(f=>f.kd==='f').length} films, ${ALL.filter(f=>f.kd==='t').length} series, and ${ALL.filter(f=>f.kd==='s').length} One-Shots, specials, TV films and home-video films. A series is one stop, placed at its premiere, however many seasons it ran.</p><p>Left out: documentaries, motion comics, trailers and other promos, toy tie-in shorts, unaired pilots, and comics imprints such as Men in Black and Kingsman.</p><p>Some Earth numbers are used on screen. Many come from Marvel reference books and fan databases. Each universe’s page says which.</p><h3>Settings</h3><button class="act" data-do="snd">Tracker sound: ${snd?'on':'off'}</button>${open?'<button class="act" data-do="seal">Hide the Doomsday ending</button>':''}<p>An unofficial fan project. Not made by or connected with Marvel, Disney or Sony.</p>`;
 $('res').innerHTML=h}
 function dlg(t){stop();tab=t;list();$('dlg').showModal();$('res').scrollTop=0;if(t==='find'){$('q').focus();$('q').select()}else $('dlg').focus()}
 $('find').onclick=()=>dlg('find');$('track').onclick=()=>dlg('track');$('help').onclick=()=>dlg('help');$('seen').onclick=()=>dlg('seen');
@@ -680,9 +812,9 @@ else if(b.dataset.do==='copy'){const say=t=>$('cm').textContent=t;if(!seen.size)
 else if(b.dataset.do==='load'){const a=$('code').value.replace(/^\s*seen:/,'').split(',').map(k=>k.trim()).filter(k=>by[k]),n=a.filter(k=>!seen.has(k)).length;keep('[data-do=load]',()=>setSeen(a,true));$('cm').textContent=a.length?`Added ${n} ${n===1?'title':'titles'}.`:'That code has no titles in it.'}
 else if(b.dataset.go){$('dlg').close();show(b.dataset.go,{focus:true})}else if(b.dataset.trk){$('dlg').close();trackHero(+b.dataset.trk)}else if(b.dataset.do==='snd'){snd=!snd;store.set('mmm-sound',snd?'1':'0');list();beep('s')}else if(b.dataset.do==='seal'){$('dlg').close();reseal()}};
 // ---- start
-const start=d=>{d=d||{};open=!!d.open;layout();if(d.yi>=0&&d.yi<years.length)yi=d.yi;const home=[(by.nw.v?by.nw:F[Math.floor(N*.75)]).x+(W()<600?50:-30),-30,W()<600?.72:.8],h=ids[location.hash.slice(1)];V=d.V||{x:home[0],y:-40,s:still?home[2]:Math.max(minS(),.24)};measure();draw();if(d.trk>=0){trk=d.trk;ti=d.ti;mark()}if(d.sel||h)show(d.sel||h,{move:!d.sel});else if(!d.V)go(...home,1300)};
-window.claude?.hot?.snapshot?.(()=>({open,yi,V,sel,trk,ti}));
-const ro=new ResizeObserver(view);
+const start=d=>{d=d||{};open=!!d.open;layout();if(d.yi>=0&&d.yi<years.length)yi=d.yi;const home=[(by.nw.v?by.nw:F[Math.floor(N*.75)]).x+(W()<600?50:-30),-30,W()<600?.72:.8],h=ids[location.hash.slice(1)];V=d.V||{x:home[0],y:-40,s:still?home[2]:Math.max(minS(),.24)};measure();draw();if(d.trk>=0){trk=d.trk;ti=d.ti;mark()}fd=d.fd??(!h||!!U[h]&&FU.has(h)||!!T[h]||!!by[h]?.to.length);swap();foldMark();if(fd&&!d.V)V={x:home[0],y:home[1],s:home[2]};if(d.sel||h)show(d.sel||h,{move:!d.sel});else if(!d.V&&!fd)go(...home,1300)};
+window.claude?.hot?.snapshot?.(()=>({open,yi,V,sel,trk,ti,fd}));
+const ro=new ResizeObserver(()=>{view();drawFold()});
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 ro.observe(map);document.fonts?.ready.then(()=>{measure();mark();view()});
 }

@@ -16,6 +16,12 @@ Direction: **B, Fold the map** (Evan's choice; rounds/01/directions.md has the w
 - Tapping a dashed crossing rides it to its other end, on the folded map and on the full map. You can see where you landed and get back.
 - Opening an interchange shows, on the map itself, which lines it joins.
 
+## A-05: name who crossed (added by Evan mid-round)
+- Riding a crossing shows a small card: who made the trip, from which universe, to which. See rounds/01/amplifier.md and its sketch.
+- All 17 crossings have one. Names come from the page's own notes or a file in `sources/`. If neither names anyone, the card says which universes and no name.
+- The Doomsday crossings use only the public note. Nothing sealed appears.
+- The card can be dismissed, doesn't cover either end of the crossing it describes, and is announced to screen readers.
+
 ## A-04: small fixes accepted with B
 - Search finds "spiderman", "spider man" and "xmen", and still finds everything it did before.
 - Search results with the same name can be told apart in words, not only by a dot's color.
@@ -33,7 +39,7 @@ Direction: **B, Fold the map** (Evan's choice; rounds/01/directions.md has the w
 - "Fits on one phone screen" beats decoration, and readable names beat fitting. If all three can't hold, say so in `maker.md`. Don't shrink the type below 12px.
 
 ## Not in this round
-The card naming who made each crossing (rounds/01/amplifier.md): offered, not decided. The routes from direction A. The case study.
+The routes from direction A. The case study.
 
 ## How we'll know
 - The gate passes with nothing waived.

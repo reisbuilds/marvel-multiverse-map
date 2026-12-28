@@ -4,7 +4,8 @@
   "asks": [
     "A-02",
     "A-03",
-    "A-04"
+    "A-04",
+    "A-05"
   ],
   "touches": [
     "home",
@@ -27,5 +28,15 @@
   ],
   "status": "in progress",
   "intent": "6b4c8388eaef",
-  "before": 26
+  "before": 26,
+  "added": [
+    {
+      "asks": [
+        "A-05"
+      ],
+      "touches": [],
+      "on": "2026-12-28",
+      "verdict": null
+    }
+  ]
 }

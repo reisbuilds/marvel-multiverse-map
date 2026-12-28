@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Serves the map for the design gate: python3 design/serve.py [port]
-/?state=NAME opens the untouched page in one state, by clicking what a visitor would click."""
+/?state=NAME opens the page in one state, by clicking what a visitor would click."""
 import http.server, sys
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
 ROOT = Path(__file__).resolve().parent.parent
 CLICK = "document.getElementById('%s').click();"
+# Rides crossing 0 (Tobey Maguire's, to No Way Home) from the folded map, by the button a keyboard would use
+RIDE = "document.querySelector('.fcx[data-r=\"%d\"]').click();document.activeElement.blur();"
 STATES = {
     "home": "",
     "stop": "location.hash = 'loki';",
@@ -18,6 +20,13 @@ STATES = {
     "search": CLICK % "find" + "q.value = 'spider'; q.dispatchEvent(new Event('input'));",
     "nomatch": CLICK % "find" + "q.value = 'batman'; q.dispatchEvent(new Event('input'));",
     "everything": CLICK % "fit",
+    "full": CLICK % "swap",
+    "full-stop": CLICK % "swap" + "location.hash = 'spider-man-no-way-home';",
+    "fold-open": "document.querySelector('[data-fo=m-4]').click();",
+    "yard": CLICK % "yard",
+    "ride": RIDE % 0,
+    "ride-full": RIDE % 0 + CLICK % "swap",
+    "ride-end": RIDE % 15,
 }
 
 class Handler(http.server.SimpleHTTPRequestHandler):

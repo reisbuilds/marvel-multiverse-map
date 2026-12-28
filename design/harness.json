@@ -201,6 +201,156 @@
     ]
    ],
    "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "full",
+   "source": "http://127.0.0.1:5220/?state=full",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "full-stop",
+   "source": "http://127.0.0.1:5220/?state=full-stop",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "fold-open",
+   "source": "http://127.0.0.1:5220/?state=fold-open",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "yard",
+   "source": "http://127.0.0.1:5220/?state=yard",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "ride",
+   "source": "http://127.0.0.1:5220/?state=ride",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "ride-full",
+   "source": "http://127.0.0.1:5220/?state=ride-full",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "ride-end",
+   "source": "http://127.0.0.1:5220/?state=ride-end",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "full-dark",
+   "source": "http://127.0.0.1:5220/?state=full&theme=dark",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "fold-open-dark",
+   "source": "http://127.0.0.1:5220/?state=fold-open&theme=dark",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "ride-dark",
+   "source": "http://127.0.0.1:5220/?state=ride&theme=dark",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
   }
  ],
  "copy": {

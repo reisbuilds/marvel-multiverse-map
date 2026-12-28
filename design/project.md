@@ -3,7 +3,7 @@
 The team's only source of truth. The orchestrator is the only writer.
 
 ## Round state
-Round 2 · light · asks [A-02, A-03, A-04] · crew [thought partner, maker, verifier] · in progress
+Round 2 · light · asks [A-02, A-03, A-04, A-05] · crew [thought partner, maker, verifier] · in progress
 
 ## Intent (locked 2026-12-28 by Evan Reisberg: changes only when they say so)
 - Goal: "I wanted to see which universe each title belongs to, and where those universes touch." (Evan, published case study). Seeing how the universes connect comes first (Evan, 2026-12-28).
@@ -19,9 +19,10 @@ Round 2 · light · asks [A-02, A-03, A-04] · crew [thought partner, maker, ver
 | ID | Date | From | Their words | Status | Answered where | Verified |
 |---|---|---|---|---|---|---|
 | A-01 | 2026-12-27 | Evan | "Let's run it on the marvel project." and "more in depth than a slide deck that we can test things and report out" | done | rounds/01: brief.md, directions.md |  |
-| A-02 | 2026-12-28 | Evan | "B: Fold the map" | in progress |  |  |
-| A-03 | 2026-12-28 | Evan | "Yes, but connections first" | in progress |  |  |
-| A-04 | 2026-12-28 | Thought Partner, accepted with B | "Smaller things to fix in whichever direction wins": search spelling, search results that look the same, faded labels, short buttons | in progress |  |  |
+| A-02 | 2026-12-28 | Evan | "B: Fold the map" | in progress | home (first screen), fold-open, yard, full |  |
+| A-03 | 2026-12-28 | Evan | "Yes, but connections first" | in progress | ride, ride-full, ride-end, stop, full-stop |  |
+| A-04 | 2026-12-28 | Thought Partner, accepted with B | "Smaller things to fix in whichever direction wins": search spelling, search results that look the same, faded labels, short buttons | in progress | search, stop, full, tracking |  |
+| A-05 | 2026-12-28 | Evan | "Add the card naming who crossed" | in progress | ride, ride-full |  |
 
 Status: open, in progress, done, declined (why), parked (why).
 
@@ -38,10 +39,14 @@ One page, `index.html`, live at https://reisbuilds.github.io/marvel-multiverse-m
 - heroes: the hero list · tracking: following a hero · seen: the seen list, empty · guide: the key
 - search: results for "spider" · nomatch: a search that finds nothing
 - home-dark, stop-dark, seen-dark: the same in dark mode
+Added in round 2:
+- home is now the folded map, the first screen. full: today's full map, one tap away. full-dark, fold-open-dark, ride-dark: dark mode
+- fold-open: one count opened · yard: the list of universes that touch no other
+- ride: just after riding a crossing, with the card · ride-full: the same on the full map · ride-end: a crossing near the foot of the map, X-Men to Doomsday, where the card could cover it · full-stop: an interchange open on the full map
 
 ## System
 The concept, palette, type and usage guidelines. Values live in `tokens.json`; this explains them.
 
 ## Round log
 - Round 1, kickoff: three directions. The team recommended A, Evan chose B, with connections first. The live map already had 5 faults, carried into round 2.
-- Offered, not yet decided: a small card naming who made each crossing (rounds/01/amplifier.md).
+- The Amplifier's one optional move, a small card naming who made each crossing: Evan said "Add the card naming who crossed" on 2026-12-28, while round 2 was being built.
