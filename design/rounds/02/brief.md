@@ -22,6 +22,16 @@ Direction: **B, Fold the map** (Evan's choice; rounds/01/directions.md has the w
 - The Doomsday crossings use only the public note. Nothing sealed appears.
 - The card can be dismissed, doesn't cover either end of the crossing it describes, and is announced to screen readers.
 
+## A-06: less on the phone's first screen (added by Evan after seeing it)
+"It is definitely too dense on a phone. I like the changes but very dense." Asked how, he chose **show less**: still one screen, keeping only what shows connections.
+- On a phone's fold, at rest: no stop counts on the lines or in the tags, and no small branch rings.
+- Universe tags get shorter. Use a name people know, still true to the page's own `k`, and never one that could mean two universes.
+- Nothing is lost: tapping a line or its tag lists all its titles, in release order, and opening a title still names its side branches.
+- Spend the freed space on calm, not on more things: title names at 15px or more, tags at 13px or more, clear air around each stop, and no name touching a line, tag or another name. The top right corner is the worst spot today.
+- All 16 titles and 17 crossings stay in view at 390x844. If that and calm can't both hold, let it scroll a little instead of shrinking type.
+- Desktop has the room, so it keeps its counts and branches.
+- This replaces the parts of A-02 about counts, for phones only.
+
 ## A-04: small fixes accepted with B
 - Search finds "spiderman", "spider man" and "xmen", and still finds everything it did before.
 - Search results with the same name can be told apart in words, not only by a dot's color.

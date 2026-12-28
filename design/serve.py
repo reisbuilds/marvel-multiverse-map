@@ -22,7 +22,8 @@ STATES = {
     "everything": CLICK % "fit",
     "full": CLICK % "swap",
     "full-stop": CLICK % "swap" + "location.hash = 'spider-man-no-way-home';",
-    "fold-open": "document.querySelector('[data-fo=m-4]').click();",
+    # Lists a line's folded titles: a fold on desktop, the line's own tag on a phone
+    "fold-open": "(document.querySelector('[data-fo=m-4]') || document.querySelector('.fch[data-id=m]')).click();",
     "yard": CLICK % "yard",
     "ride": RIDE % 0,
     "ride-full": RIDE % 0 + CLICK % "swap",

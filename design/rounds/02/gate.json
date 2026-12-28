@@ -1,5 +1,5 @@
 {
- "id": "d13cdc43f0",
+ "id": "3d0d84886f",
  "result": "PASS",
  "rows": [
   {
@@ -123,12 +123,6 @@
    "what": "no layout, size or contrast problems measured"
   },
   {
-   "level": "warn",
-   "check": "tap target",
-   "where": "home@390x844",
-   "what": "button.fch \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
-  },
-  {
    "level": "pass",
    "check": "render",
    "where": "home@390x844",
@@ -141,12 +135,6 @@
    "what": "no layout, size or contrast problems measured"
   },
   {
-   "level": "warn",
-   "check": "tap target",
-   "where": "stop@390x844",
-   "what": "button.fch.dim \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
-  },
-  {
    "level": "pass",
    "check": "render",
    "where": "stop@390x844",
@@ -169,12 +157,6 @@
    "check": "contrast",
    "where": "universe@390x844",
    "what": "2 piece(s) of text over a photo, gradient or shape; judge by eye"
-  },
-  {
-   "level": "warn",
-   "check": "tap target",
-   "where": "universe@390x844",
-   "what": "button.fch.dim \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
   },
   {
    "level": "pass",
@@ -249,12 +231,6 @@
    "what": "no layout, size or contrast problems measured"
   },
   {
-   "level": "look",
-   "check": "contrast",
-   "where": "guide@390x844",
-   "what": "1 piece(s) of text over a photo, gradient or shape; judge by eye"
-  },
-  {
    "level": "pass",
    "check": "render",
    "where": "guide@390x844",
@@ -321,12 +297,6 @@
    "what": "no layout, size or contrast problems measured"
   },
   {
-   "level": "warn",
-   "check": "tap target",
-   "where": "home-dark@390x844",
-   "what": "button.fch \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
-  },
-  {
    "level": "pass",
    "check": "render",
    "where": "home-dark@390x844",
@@ -337,12 +307,6 @@
    "check": "render",
    "where": "stop-dark@1440x900",
    "what": "no layout, size or contrast problems measured"
-  },
-  {
-   "level": "warn",
-   "check": "tap target",
-   "where": "stop-dark@390x844",
-   "what": "button.fch.dim \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
   },
   {
    "level": "pass",
@@ -447,10 +411,10 @@
    "what": "no layout, size or contrast problems measured"
   },
   {
-   "level": "warn",
-   "check": "tap target",
+   "level": "look",
+   "check": "contrast",
    "where": "fold-open@390x844",
-   "what": "button.fch \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
+   "what": "2 piece(s) of text over a photo, gradient or shape; judge by eye"
   },
   {
    "level": "pass",
@@ -465,12 +429,6 @@
    "what": "no layout, size or contrast problems measured"
   },
   {
-   "level": "warn",
-   "check": "tap target",
-   "where": "yard@390x844",
-   "what": "button.fch \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
-  },
-  {
    "level": "pass",
    "check": "render",
    "where": "yard@390x844",
@@ -481,12 +439,6 @@
    "check": "render",
    "where": "ride@1440x900",
    "what": "no layout, size or contrast problems measured"
-  },
-  {
-   "level": "warn",
-   "check": "tap target",
-   "where": "ride@390x844",
-   "what": "button.fch \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
   },
   {
    "level": "pass",
@@ -537,12 +489,6 @@
    "what": "no layout, size or contrast problems measured"
   },
   {
-   "level": "warn",
-   "check": "tap target",
-   "where": "ride-end@390x844",
-   "what": "button.fch \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
-  },
-  {
    "level": "pass",
    "check": "render",
    "where": "ride-end@390x844",
@@ -591,10 +537,10 @@
    "what": "no layout, size or contrast problems measured"
   },
   {
-   "level": "warn",
-   "check": "tap target",
+   "level": "look",
+   "check": "contrast",
    "where": "fold-open-dark@390x844",
-   "what": "button.fch \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
+   "what": "2 piece(s) of text over a photo, gradient or shape; judge by eye"
   },
   {
    "level": "pass",
@@ -607,12 +553,6 @@
    "check": "render",
    "where": "ride-dark@1440x900",
    "what": "no layout, size or contrast problems measured"
-  },
-  {
-   "level": "warn",
-   "check": "tap target",
-   "where": "ride-dark@390x844",
-   "what": "button.fch \"Miles Morales\u2019 Spider-Verse\" is 90x34px on a phone, 44 is comfortable"
   },
   {
    "level": "pass",
@@ -636,19 +576,19 @@
    "level": "look",
    "check": "scope",
    "where": "guide@1440x900.png",
-   "what": "16.32% of pixels changed"
+   "what": "16.5% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "guide@390x844.png",
-   "what": "13.2% of pixels changed"
+   "what": "13.07% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "heroes@1440x900.png",
-   "what": "12.5% of pixels changed"
+   "what": "12.51% of pixels changed"
   },
   {
    "level": "look",
@@ -660,31 +600,31 @@
    "level": "look",
    "check": "scope",
    "where": "home-dark@1440x900.png",
-   "what": "23.31% of pixels changed"
+   "what": "23.33% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "home-dark@390x844.png",
-   "what": "45.28% of pixels changed"
+   "what": "37.88% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "home@1440x900.png",
-   "what": "52.03% of pixels changed"
+   "what": "52.05% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "home@390x844.png",
-   "what": "59.61% of pixels changed"
+   "what": "55.42% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "nomatch@1440x900.png",
-   "what": "12.5% of pixels changed"
+   "what": "12.51% of pixels changed"
   },
   {
    "level": "look",
@@ -696,7 +636,7 @@
    "level": "look",
    "check": "scope",
    "where": "search@1440x900.png",
-   "what": "15.66% of pixels changed"
+   "what": "15.67% of pixels changed"
   },
   {
    "level": "look",
@@ -708,7 +648,7 @@
    "level": "look",
    "check": "scope",
    "where": "seen-dark@1440x900.png",
-   "what": "12.64% of pixels changed"
+   "what": "12.66% of pixels changed"
   },
   {
    "level": "look",
@@ -720,7 +660,7 @@
    "level": "look",
    "check": "scope",
    "where": "seen@1440x900.png",
-   "what": "12.5% of pixels changed"
+   "what": "12.51% of pixels changed"
   },
   {
    "level": "look",
@@ -732,13 +672,13 @@
    "level": "look",
    "check": "scope",
    "where": "stop-dark@1440x900.png",
-   "what": "23.57% of pixels changed"
+   "what": "23.56% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "stop-dark@390x844.png",
-   "what": "61.03% of pixels changed"
+   "what": "54.1% of pixels changed"
   },
   {
    "level": "look",
@@ -750,7 +690,7 @@
    "level": "look",
    "check": "scope",
    "where": "stop@390x844.png",
-   "what": "64.1% of pixels changed"
+   "what": "62.91% of pixels changed"
   },
   {
    "level": "look",
@@ -768,13 +708,13 @@
    "level": "look",
    "check": "scope",
    "where": "universe@1440x900.png",
-   "what": "45.17% of pixels changed"
+   "what": "45.19% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "universe@390x844.png",
-   "what": "55.23% of pixels changed"
+   "what": "46.65% of pixels changed"
   },
   {
    "level": "pass",

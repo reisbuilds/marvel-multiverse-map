@@ -1,8 +1,8 @@
 # Gate: PASS
 
-Gate ID: d13cdc43f0 · round 2 · light · 2026-12-28
+Gate ID: 3d0d84886f · round 2 · light · 2026-12-28
 
-## Look at these by eye (53)
+## Look at these by eye (54)
 
 | Check | Where | What |
 |---|---|---|
@@ -12,7 +12,6 @@ Gate ID: d13cdc43f0 · round 2 · light · 2026-12-28
 | contrast | tracking@390x844 | 3 piece(s) of text over a photo, gradient or shape; judge by eye |
 | tap target | tracking@390x844 | 128 target(s) on the movable surface are under 24px at this zoom; can a finger still pick one? |
 | contrast | guide@1440x900 | 1 piece(s) of text over a photo, gradient or shape; judge by eye |
-| contrast | guide@390x844 | 1 piece(s) of text over a photo, gradient or shape; judge by eye |
 | contrast | everything@1440x900 | 5 piece(s) of text over a photo, gradient or shape; judge by eye |
 | tap target | everything@390x844 | 70 target(s) on the movable surface are under 24px at this zoom; can a finger still pick one? |
 | layout | everything@390x844 | 7 label(s) on the movable surface are out of view here and weren't measured |
@@ -25,6 +24,7 @@ Gate ID: d13cdc43f0 · round 2 · light · 2026-12-28
 | contrast | full-stop@390x844 | 4 piece(s) of text over a photo, gradient or shape; judge by eye |
 | layout | full-stop@390x844 | 1 label(s) on the movable surface sit under a panel or control; judge by eye |
 | layout | full-stop@390x844 | 8 label(s) on the movable surface are out of view here and weren't measured |
+| contrast | fold-open@390x844 | 2 piece(s) of text over a photo, gradient or shape; judge by eye |
 | contrast | ride-full@1440x900 | 16 piece(s) of text over a photo, gradient or shape; judge by eye |
 | layout | ride-full@1440x900 | 299 label(s) on the movable surface are out of view here and weren't measured |
 | contrast | ride-full@390x844 | 5 piece(s) of text over a photo, gradient or shape; judge by eye |
@@ -33,48 +33,33 @@ Gate ID: d13cdc43f0 · round 2 · light · 2026-12-28
 | layout | full-dark@1440x900 | 299 label(s) on the movable surface are out of view here and weren't measured |
 | contrast | full-dark@390x844 | 3 piece(s) of text over a photo, gradient or shape; judge by eye |
 | layout | full-dark@390x844 | 328 label(s) on the movable surface are out of view here and weren't measured |
+| contrast | fold-open-dark@390x844 | 2 piece(s) of text over a photo, gradient or shape; judge by eye |
 | scope | everything@1440x900.png | 9.06% of pixels changed |
 | scope | everything@390x844.png | 15.87% of pixels changed |
-| scope | guide@1440x900.png | 16.32% of pixels changed |
-| scope | guide@390x844.png | 13.2% of pixels changed |
-| scope | heroes@1440x900.png | 12.5% of pixels changed |
+| scope | guide@1440x900.png | 16.5% of pixels changed |
+| scope | guide@390x844.png | 13.07% of pixels changed |
+| scope | heroes@1440x900.png | 12.51% of pixels changed |
 | scope | heroes@390x844.png | 1.38% of pixels changed |
-| scope | home-dark@1440x900.png | 23.31% of pixels changed |
-| scope | home-dark@390x844.png | 45.28% of pixels changed |
-| scope | home@1440x900.png | 52.03% of pixels changed |
-| scope | home@390x844.png | 59.61% of pixels changed |
-| scope | nomatch@1440x900.png | 12.5% of pixels changed |
+| scope | home-dark@1440x900.png | 23.33% of pixels changed |
+| scope | home-dark@390x844.png | 37.88% of pixels changed |
+| scope | home@1440x900.png | 52.05% of pixels changed |
+| scope | home@390x844.png | 55.42% of pixels changed |
+| scope | nomatch@1440x900.png | 12.51% of pixels changed |
 | scope | nomatch@390x844.png | 1.38% of pixels changed |
-| scope | search@1440x900.png | 15.66% of pixels changed |
+| scope | search@1440x900.png | 15.67% of pixels changed |
 | scope | search@390x844.png | 14.58% of pixels changed |
-| scope | seen-dark@1440x900.png | 12.64% of pixels changed |
+| scope | seen-dark@1440x900.png | 12.66% of pixels changed |
 | scope | seen-dark@390x844.png | 1.38% of pixels changed |
-| scope | seen@1440x900.png | 12.5% of pixels changed |
+| scope | seen@1440x900.png | 12.51% of pixels changed |
 | scope | seen@390x844.png | 1.38% of pixels changed |
-| scope | stop-dark@1440x900.png | 23.57% of pixels changed |
-| scope | stop-dark@390x844.png | 61.03% of pixels changed |
+| scope | stop-dark@1440x900.png | 23.56% of pixels changed |
+| scope | stop-dark@390x844.png | 54.1% of pixels changed |
 | scope | stop@1440x900.png | 59.15% of pixels changed |
-| scope | stop@390x844.png | 64.1% of pixels changed |
+| scope | stop@390x844.png | 62.91% of pixels changed |
 | scope | tracking@1440x900.png | 6.02% of pixels changed |
 | scope | tracking@390x844.png | 9.45% of pixels changed |
-| scope | universe@1440x900.png | 45.17% of pixels changed |
-| scope | universe@390x844.png | 55.23% of pixels changed |
-
-## Worth a look (11)
-
-| Check | Where | What |
-|---|---|---|
-| tap target | home@390x844 | button.fch "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | stop@390x844 | button.fch.dim "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | universe@390x844 | button.fch.dim "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | home-dark@390x844 | button.fch "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | stop-dark@390x844 | button.fch.dim "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | fold-open@390x844 | button.fch "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | yard@390x844 | button.fch "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | ride@390x844 | button.fch "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | ride-end@390x844 | button.fch "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | fold-open-dark@390x844 | button.fch "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
-| tap target | ride-dark@390x844 | button.fch "Miles Morales’ Spider-Verse" is 90x34px on a phone, 44 is comfortable |
+| scope | universe@1440x900.png | 45.19% of pixels changed |
+| scope | universe@390x844.png | 46.65% of pixels changed |
 
 ## Passed (88)
 

@@ -3,7 +3,7 @@
 The team's only source of truth. The orchestrator is the only writer.
 
 ## Round state
-Round 2 · light · asks [A-02, A-03, A-04, A-05] · crew [thought partner, maker, verifier] · in progress
+Round 2 · light · asks [A-02, A-03, A-04, A-05, A-06] · crew [thought partner, maker, verifier] · in progress
 
 ## Intent (locked 2026-12-28 by Evan Reisberg: changes only when they say so)
 - Goal: "I wanted to see which universe each title belongs to, and where those universes touch." (Evan, published case study). Seeing how the universes connect comes first (Evan, 2026-12-28).
@@ -23,12 +23,15 @@ Round 2 · light · asks [A-02, A-03, A-04, A-05] · crew [thought partner, make
 | A-03 | 2026-12-28 | Evan | "Yes, but connections first" | in progress | ride, ride-full, ride-end, stop, full-stop |  |
 | A-04 | 2026-12-28 | Thought Partner, accepted with B | "Smaller things to fix in whichever direction wins": search spelling, search results that look the same, faded labels, short buttons | in progress | search, stop, full, tracking |  |
 | A-05 | 2026-12-28 | Evan | "Add the card naming who crossed" | in progress | ride, ride-full |  |
+| A-06 | 2026-12-28 | Evan | "It is definitely too dense on a phone. I like the changes but very dense" | in progress | home, home-dark, fold-open on a phone |  |
 
 Status: open, in progress, done, declined (why), parked (why).
 
 ## Decisions
 So we don't re-propose them. One line each: date, what was decided or rejected, and why.
 - 2026-12-28: round 1, Evan Reisberg chose B: Fold the map. "B: Fold the map" Not chosen: A: Plan a route (recommended), C: Ride one line.
+
+- 2026-12-28: the phone fold was too dense. Offered: show less, let it scroll, or start with the big picture. Evan chose "Show less".
 
 ## Standing preferences
 What holds for every round of this project.
