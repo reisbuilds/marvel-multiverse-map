@@ -1,0 +1,27 @@
+# Evidence log: first full harness run, Marvel map (for case study, essay, post)
+- 2026-12-28 UTC. Ask A-01. Map as live at commit ec4d514. 13 screens x 2 sizes = 26 renders.
+- First gate on the untouched map: 3145 fail. 2947 were map labels "clipped" by the map's own window, 53 year labels the same way; most of the rest were a page measured behind an open dialog, or labels under the detail panel.
+- So the gate was wrong, not the map. It had only ever seen pages and slides. Fixed in harness 1.1.1 (toolbox 47f8429, 6 new tests, 40 pass): 5 fail.
+- The 5: map labels faded back when a stop or line is open on desktop (1.31:1 light, 1.39:1 dark). Deliberate dimming; needs a person's call.
+- For the eye: 119 targets under 24px on phone when tracking a hero, 67 zoomed right out. Films/Series/Specials 40px tall; tracker buttons 36-40px.
+- I first opened an audit round, then restarted as kickoff (a new project has to agree its intent first). Nothing had been judged yet.
+- Thought Partner: 3 directions, recommended A (Plan a route), about 6.5 min. I re-checked its claims on the real page: "spiderman"/"spider man"/"xmen" find 0 (true); nothing seen = no suggestion (true); off-route opening ends tracking (true).
+- Evan chose B (Fold the map), NOT the recommended one, and said connections come first. Goal confirmed. OK to push a branch (public).
+- Second harness flaw: a kickoff needs a passing gate, but a live product arrives with faults nobody may fix before kickoff closes. Deadlock. Changed (harness 1.1.2): old faults are listed and carried, not waived; first build must clear them. 41 tests pass.
+- Mid-build, Evan asked for the Amplifier's optional card (A-05). The harness had no way to add an ask to an open round. Evan: "Fix the harness so it can add requests mid-round". Built as `add` (harness 1.2.0, 44 tests pass) and used on this very round.
+- Looking up 2 unnamed crossings: neither source says anyone crossed (Mrs. Chen is seen in Spider-Verse; Marvel Zombies continues the same world). The card would have invented a crossing.
+- Maker: ~36 min. Folded map. Gate PASS 7274ccf674 (0 fail, 11 warn, 57 eye).
+- Verifier 1 (~12 min, fresh, never saw maker notes): FAIL. Gate passed, but: (1) "59 universes that touch no other / no title here crosses" is false by the page's own notes (animated Spider-Man shows meet Spider-people from other realities); (2) Loki shows 2 side branches on phone, data has 3. Also a false crossing: two dashed lines line up and read as one.
+- Same 4 phone tasks, old vs new (scripted, emulated touch, not people): where universes touch 3 of 16 in view -> all 16, 0 taps; far end of a crossing 9 drags (or 2 taps + scroll) -> 1 tap; find a universe better in search, worse in panel; follow a hero same; what next same.
+- Fix loop 1 (~10 min): 2 must + 6 should fixed, gate PASS d13cdc43f0.
+- Evan, shown the fixed version (gate PASS): "It is definitely too dense on a phone. I like the changes but very dense". No measured check caught it; Maker and Verifier 1 had both flagged it as a note. Logged with the new add command.
+- Verifier 2 (~10 min, fresh): FAIL on 1 new must-fix the gate and Verifier 1 both missed: opening a universe on the fold lights other universes' crossings, 9 of 16. All 8 earlier findings: 7 fixed, 1 partly (short windows, accepted).
+- The two Verifiers measured the old "far end of a crossing" differently: 9 drags vs 14. Drag length isn't standard. Quote "2 taps and a scroll" vs "1 tap", or "9 to 14 drags".
+- Evan picked "Show less" for density.
+- Fix loop 2 + A-06 (~27 min): phone items 109 -> 70, words 126 -> 67, title names 13 -> 15px. Gate PASS 3d0d84886f, 0 warnings.
+- Verifier 3 (~10 min, fresh): FAIL on 1 must-fix: riding into the Void rings nothing (3 of 17 crossings). It was in every version; two earlier Verifiers and the gate missed it. A-06 answered. Two fix loops used, so it goes to Evan.
+- Harness gap to think about: 3 fresh reviewers each found one real thing the others missed. More looks = more finds; the limit is a person's call, not proof of done.
+- Evan allowed a third fix round: "Fix it and the small stuff". Private preview for his phone made.
+- Fix loop 3 (~17 min): gate PASS 919bbcb10f. Final verifier next.
+- Verifier 4 (~13 min, fresh): PASS 919bbcb10f, 2 should-fix. Harness: gate passed all 5 versions it was shown; Verifiers failed 3 of the 4 they saw; Evan rejected one on density.
+- Agent working time: Thought Partner 6.5 min, Amplifier 1, Maker 90 (4 passes), Verifiers 45 (4). All testing emulated, no real phone, no real people.

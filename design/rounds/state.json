@@ -27,7 +27,7 @@
     "ride",
     "full-dark"
   ],
-  "status": "in progress",
+  "status": "in review",
   "intent": "6b4c8388eaef",
   "before": 26,
   "added": [
@@ -47,5 +47,6 @@
       "on": "2026-12-28",
       "verdict": null
     }
-  ]
+  ],
+  "gate": "919bbcb10f"
 }

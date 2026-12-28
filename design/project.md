@@ -3,7 +3,7 @@
 The team's only source of truth. The orchestrator is the only writer.
 
 ## Round state
-Round 2 · light · asks [A-02, A-03, A-04, A-05, A-06] · crew [thought partner, maker, verifier] · in progress
+Round 2 · light · asks [A-02, A-03, A-04, A-05, A-06] · crew [thought partner, maker, verifier] · in review
 
 ## Intent (locked 2026-12-28 by Evan Reisberg: changes only when they say so)
 - Goal: "I wanted to see which universe each title belongs to, and where those universes touch." (Evan, published case study). Seeing how the universes connect comes first (Evan, 2026-12-28).
@@ -19,11 +19,11 @@ Round 2 · light · asks [A-02, A-03, A-04, A-05, A-06] · crew [thought partner
 | ID | Date | From | Their words | Status | Answered where | Verified |
 |---|---|---|---|---|---|---|
 | A-01 | 2026-12-27 | Evan | "Let's run it on the marvel project." and "more in depth than a slide deck that we can test things and report out" | done | rounds/01: brief.md, directions.md |  |
-| A-02 | 2026-12-28 | Evan | "B: Fold the map" | in progress | home (first screen), fold-open, yard, full |  |
-| A-03 | 2026-12-28 | Evan | "Yes, but connections first" | in progress | ride, ride-full, ride-end, stop, full-stop |  |
-| A-04 | 2026-12-28 | Thought Partner, accepted with B | "Smaller things to fix in whichever direction wins": search spelling, search results that look the same, faded labels, short buttons | in progress | search, stop, full, tracking |  |
-| A-05 | 2026-12-28 | Evan | "Add the card naming who crossed" | in progress | ride, ride-full |  |
-| A-06 | 2026-12-28 | Evan | "It is definitely too dense on a phone. I like the changes but very dense" | in progress | home, home-dark, fold-open on a phone |  |
+| A-02 | 2026-12-28 | Evan | "B: Fold the map" | done | home (first screen), fold-open, yard, full | round 2 |
+| A-03 | 2026-12-28 | Evan | "Yes, but connections first" | done | ride, ride-full, ride-end, stop, full-stop | round 2 |
+| A-04 | 2026-12-28 | Thought Partner, accepted with B | "Smaller things to fix in whichever direction wins": search spelling, search results that look the same, faded labels, short buttons | done | search, stop, full, tracking | round 2 |
+| A-05 | 2026-12-28 | Evan | "Add the card naming who crossed" | done | ride, ride-full | round 2 |
+| A-06 | 2026-12-28 | Evan | "It is definitely too dense on a phone. I like the changes but very dense" | done | home, home-dark, fold-open on a phone | round 2 |
 
 Status: open, in progress, done, declined (why), parked (why).
 
@@ -52,5 +52,6 @@ Added in round 2:
 The concept, palette, type and usage guidelines. Values live in `tokens.json`; this explains them.
 
 ## Round log
+- Round 2, light: built the folded map, the crossing card and the small fixes. Two asks joined mid-round. Four Verifiers: three FAILs, then PASS on 919bbcb10f. Left open: one landing mark half hidden on phones, and desktop tags whose counts look like totals.
 - Round 1, kickoff: three directions. The team recommended A, Evan chose B, with connections first. The live map already had 5 faults, carried into round 2.
 - The Amplifier's one optional move, a small card naming who made each crossing: Evan said "Add the card naming who crossed" on 2026-12-28, while round 2 was being built.
