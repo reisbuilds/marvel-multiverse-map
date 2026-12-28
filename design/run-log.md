@@ -25,3 +25,6 @@
 - Fix loop 3 (~17 min): gate PASS 919bbcb10f. Final verifier next.
 - Verifier 4 (~13 min, fresh): PASS 919bbcb10f, 2 should-fix. Harness: gate passed all 5 versions it was shown; Verifiers failed 3 of the 4 they saw; Evan rejected one on density.
 - Agent working time: Thought Partner 6.5 min, Amplifier 1, Maker 90 (4 passes), Verifiers 45 (4). All testing emulated, no real phone, no real people.
+- Evan: "Approve, fix those two and open the PR". Round 2 approved; round 3 is the two should-fixes.
+- Round 3: gate FAIL first (6 screens changed that weren't listed: the map shows behind desktop dialogs). Orchestrator's scoping mistake; 0 pixels changed inside the dialogs. Harness 1.2.1: a round can be widened only with a logged reason. Fifth harness fix (45 tests).
+- Verifier 5 on round 3: PASS b9fe07c9aa. One should-fix left: tight spot under 380px wide.

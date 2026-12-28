@@ -1,52 +1,46 @@
 {
-  "round": 2,
+  "round": 3,
   "route": "light",
   "asks": [
-    "A-02",
-    "A-03",
-    "A-04",
-    "A-05",
-    "A-06"
+    "A-07"
   ],
   "touches": [
     "home",
+    "home-dark",
     "stop",
+    "stop-dark",
     "universe",
-    "heroes",
-    "tracking",
-    "seen",
+    "fold-open",
+    "fold-open-dark",
+    "ride",
+    "ride-dark",
+    "ride-end",
+    "yard",
     "guide",
+    "heroes",
     "search",
     "nomatch",
-    "everything",
-    "home-dark",
-    "stop-dark",
-    "seen-dark",
-    "full",
-    "fold-open",
-    "ride",
-    "full-dark"
+    "seen",
+    "seen-dark"
   ],
   "status": "in review",
   "intent": "6b4c8388eaef",
-  "before": 26,
+  "before": 46,
   "added": [
     {
-      "asks": [
-        "A-05"
+      "asks": [],
+      "touches": [
+        "guide",
+        "heroes",
+        "search",
+        "nomatch",
+        "seen",
+        "seen-dark"
       ],
-      "touches": [],
       "on": "2026-12-28",
-      "verdict": null
-    },
-    {
-      "asks": [
-        "A-06"
-      ],
-      "touches": [],
-      "on": "2026-12-28",
+      "why": "On desktop these show the folded map dimmed behind a dialog, so the new counts show there too. Checked: no pixel inside the dialogs changed. The orchestrator missed them when opening the round.",
       "verdict": null
     }
   ],
-  "gate": "919bbcb10f"
+  "gate": "b9fe07c9aa"
 }

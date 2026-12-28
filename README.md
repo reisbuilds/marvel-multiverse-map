@@ -4,7 +4,9 @@ Marvel films, TV series, One-Shots and specials, mapped to the universe each one
 
 **Live site:** https://reisbuilds.github.io/marvel-multiverse-map/
 
-Pan and zoom the map, tap a stop for details, mark what you've seen, track a hero across universes, search, or replay the releases by year. The Films, Series and Specials buttons choose what the map shows.
+The map opens folded: only the 16 titles that link universes on it, and the 17 crossings between them. Tap a line to list its titles, or tap a dashed crossing to ride to its other end and see who made the trip.
+
+**Full map** opens every title. Pan and zoom, tap a stop for details, mark what you've seen, track a hero across universes, search, or replay the releases by year. The Films, Series and Specials buttons choose what the full map shows.
 
 ## What's on it
 
@@ -28,7 +30,7 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-- `index.html`: the whole app (markup, styles, data and script). Films are in `FILMS`, everything else in `SHOWS`, universes in `U` and heroes in `H`
+- `index.html`: the whole app (markup, styles, data and script). Films are in `FILMS`, everything else in `SHOWS`, universes in `U` and heroes in `H`. Crossings are in `C`; a new one also needs a place in the folded map's two layouts, phone and desktop
 - `fonts/`: Figtree, under the SIL Open Font License
 - `preview.png`: the image shown when the link is shared
 

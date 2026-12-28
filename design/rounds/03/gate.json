@@ -1,0 +1,912 @@
+{
+ "id": "b9fe07c9aa",
+ "result": "PASS",
+ "rows": [
+  {
+   "level": "pass",
+   "check": "project doc",
+   "where": "project.md",
+   "what": "sections, Intent and ledger are well formed"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "ink on bg",
+   "what": "18.11:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "ink on band",
+   "what": "16.6:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "ink on card",
+   "what": "18.11:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "ink on fill",
+   "what": "15.87:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "mute on bg",
+   "what": "6.32:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "mute on band",
+   "what": "5.8:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "mute on card",
+   "what": "6.32:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "mute on fill",
+   "what": "5.54:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "bg on ink",
+   "what": "18.11:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "ink-dark on bg-dark",
+   "what": "17.18:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "ink-dark on band-dark",
+   "what": "16.15:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "ink-dark on card-dark",
+   "what": "14.84:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "ink-dark on fill-dark",
+   "what": "12.56:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "mute-dark on bg-dark",
+   "what": "8.47:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "mute-dark on band-dark",
+   "what": "7.96:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "mute-dark on card-dark",
+   "what": "7.31:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "mute-dark on fill-dark",
+   "what": "6.19:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "contrast",
+   "where": "bg-dark on ink-dark",
+   "what": "17.18:1, needs 4.5:1 for small type"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "home@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "home@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "stop@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "stop@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "universe@1440x900",
+   "what": "2 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "universe@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "universe@390x844",
+   "what": "2 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "universe@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "heroes@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "heroes@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "tracking@1440x900",
+   "what": "4 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "tracking@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "tracking@390x844",
+   "what": "3 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "tap target",
+   "where": "tracking@390x844",
+   "what": "128 target(s) on the movable surface are under 24px at this zoom; can a finger still pick one?"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "tracking@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "seen@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "seen@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "guide@1440x900",
+   "what": "1 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "guide@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "guide@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "search@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "search@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "nomatch@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "nomatch@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "everything@1440x900",
+   "what": "5 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "everything@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "tap target",
+   "where": "everything@390x844",
+   "what": "70 target(s) on the movable surface are under 24px at this zoom; can a finger still pick one?"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "everything@390x844",
+   "what": "7 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "everything@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "home-dark@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "home-dark@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "stop-dark@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "stop-dark@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "seen-dark@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "seen-dark@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "full@1440x900",
+   "what": "16 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "full@1440x900",
+   "what": "299 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "full@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "full@390x844",
+   "what": "3 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "full@390x844",
+   "what": "328 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "full@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "full-stop@1440x900",
+   "what": "4 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "full-stop@1440x900",
+   "what": "7 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "full-stop@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "full-stop@390x844",
+   "what": "4 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "full-stop@390x844",
+   "what": "1 label(s) on the movable surface sit under a panel or control; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "full-stop@390x844",
+   "what": "8 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "full-stop@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "fold-open@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "fold-open@390x844",
+   "what": "2 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "fold-open@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "yard@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "yard@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "ride@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "ride@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "ride-full@1440x900",
+   "what": "16 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "ride-full@1440x900",
+   "what": "299 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "ride-full@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "ride-full@390x844",
+   "what": "5 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "ride-full@390x844",
+   "what": "326 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "ride-full@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "ride-end@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "ride-end@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "full-dark@1440x900",
+   "what": "16 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "full-dark@1440x900",
+   "what": "299 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "full-dark@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "full-dark@390x844",
+   "what": "3 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "look",
+   "check": "layout",
+   "where": "full-dark@390x844",
+   "what": "328 label(s) on the movable surface are out of view here and weren't measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "full-dark@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "fold-open-dark@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "contrast",
+   "where": "fold-open-dark@390x844",
+   "what": "2 piece(s) of text over a photo, gradient or shape; judge by eye"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "fold-open-dark@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "ride-dark@1440x900",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "pass",
+   "check": "render",
+   "where": "ride-dark@390x844",
+   "what": "no layout, size or contrast problems measured"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "guide, heroes, search, nomatch, seen, seen-dark",
+   "what": "added to this round after it opened: On desktop these show the folded map dimmed behind a dialog, so the new counts show there too. Checked: no pixel inside the dialogs changed. The orchestrator missed them when opening the round."
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "fold-open-dark@1440x900.png",
+   "what": "2.96% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "fold-open-dark@390x844.png",
+   "what": "0.09% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "fold-open@1440x900.png",
+   "what": "2.84% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "fold-open@390x844.png",
+   "what": "0.09% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "guide@1440x900.png",
+   "what": "2.45% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "guide@390x844.png",
+   "what": "0% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "heroes@1440x900.png",
+   "what": "2.45% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "heroes@390x844.png",
+   "what": "0% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "home-dark@1440x900.png",
+   "what": "3.43% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "home-dark@390x844.png",
+   "what": "2.15% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "home@1440x900.png",
+   "what": "3.3% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "home@390x844.png",
+   "what": "2.15% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "nomatch@1440x900.png",
+   "what": "2.45% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "nomatch@390x844.png",
+   "what": "0% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "ride-dark@1440x900.png",
+   "what": "3.43% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "ride-dark@390x844.png",
+   "what": "2.16% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "ride-end@1440x900.png",
+   "what": "3.3% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "ride-end@390x844.png",
+   "what": "2.15% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "ride@1440x900.png",
+   "what": "3.3% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "ride@390x844.png",
+   "what": "2.15% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "search@1440x900.png",
+   "what": "2.45% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "search@390x844.png",
+   "what": "0% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "seen-dark@1440x900.png",
+   "what": "2.46% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "seen-dark@390x844.png",
+   "what": "0% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "seen@1440x900.png",
+   "what": "2.45% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "seen@390x844.png",
+   "what": "0% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "stop-dark@1440x900.png",
+   "what": "1.36% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "stop-dark@390x844.png",
+   "what": "0.41% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "stop@1440x900.png",
+   "what": "1.34% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "stop@390x844.png",
+   "what": "0.42% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "universe@1440x900.png",
+   "what": "4.29% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "universe@390x844.png",
+   "what": "0.09% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "yard@1440x900.png",
+   "what": "2.85% of pixels changed"
+  },
+  {
+   "level": "look",
+   "check": "scope",
+   "where": "yard@390x844.png",
+   "what": "0.09% of pixels changed"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "home",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "stop",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "universe",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "heroes",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "tracking",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "seen",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "guide",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "search",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "nomatch",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "everything",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "home-dark",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "stop-dark",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "seen-dark",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "full",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "full-stop",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "fold-open",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "yard",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "ride",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "ride-full",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "ride-end",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "full-dark",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "fold-open-dark",
+   "what": "quotes, links and wording check out against sources"
+  },
+  {
+   "level": "pass",
+   "check": "copy",
+   "where": "ride-dark",
+   "what": "quotes, links and wording check out against sources"
+  }
+ ]
+}
