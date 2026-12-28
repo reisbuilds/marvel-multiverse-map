@@ -1,0 +1,31 @@
+{
+  "round": 2,
+  "route": "light",
+  "asks": [
+    "A-02",
+    "A-03",
+    "A-04"
+  ],
+  "touches": [
+    "home",
+    "stop",
+    "universe",
+    "heroes",
+    "tracking",
+    "seen",
+    "guide",
+    "search",
+    "nomatch",
+    "everything",
+    "home-dark",
+    "stop-dark",
+    "seen-dark",
+    "full",
+    "fold-open",
+    "ride",
+    "full-dark"
+  ],
+  "status": "in progress",
+  "intent": "6b4c8388eaef",
+  "before": 26
+}

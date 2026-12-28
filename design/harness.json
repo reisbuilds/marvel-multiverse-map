@@ -1,0 +1,212 @@
+{
+ "name": "Marvel multiverse map",
+ "packs": [
+  "product-ui"
+ ],
+ "tokens": "tokens.json",
+ "sources": "sources",
+ "max_fonts": 4,
+ "deliverables": [
+  {
+   "id": "home",
+   "source": "http://127.0.0.1:5220/?state=home",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "stop",
+   "source": "http://127.0.0.1:5220/?state=stop",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "universe",
+   "source": "http://127.0.0.1:5220/?state=universe",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "heroes",
+   "source": "http://127.0.0.1:5220/?state=heroes",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "tracking",
+   "source": "http://127.0.0.1:5220/?state=tracking",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "seen",
+   "source": "http://127.0.0.1:5220/?state=seen",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "guide",
+   "source": "http://127.0.0.1:5220/?state=guide",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "search",
+   "source": "http://127.0.0.1:5220/?state=search",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "nomatch",
+   "source": "http://127.0.0.1:5220/?state=nomatch",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "everything",
+   "source": "http://127.0.0.1:5220/?state=everything",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "home-dark",
+   "source": "http://127.0.0.1:5220/?state=home&theme=dark",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "stop-dark",
+   "source": "http://127.0.0.1:5220/?state=stop&theme=dark",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  },
+  {
+   "id": "seen-dark",
+   "source": "http://127.0.0.1:5220/?state=seen&theme=dark",
+   "viewports": [
+    [
+     1440,
+     900
+    ],
+    [
+     390,
+     844
+    ]
+   ],
+   "pan": "#map, #tags, #ruler"
+  }
+ ],
+ "copy": {
+  "banned": [],
+  "allow": [],
+  "allow_placeholders": false
+ },
+ "waivers": []
+}
