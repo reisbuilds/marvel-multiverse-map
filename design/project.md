@@ -3,7 +3,7 @@
 The team's only source of truth. The orchestrator is the only writer.
 
 ## Round state
-Round 3 · light · asks [A-07] · crew [thought partner, maker, verifier] · in review
+Round 3 · light · asks [A-07] · crew [thought partner, maker, verifier] · closed
 
 ## Intent (locked 2026-12-28 by Evan Reisberg: changes only when they say so)
 - Goal: "I wanted to see which universe each title belongs to, and where those universes touch." (Evan, published case study). Seeing how the universes connect comes first (Evan, 2026-12-28).

@@ -23,7 +23,7 @@
     "seen",
     "seen-dark"
   ],
-  "status": "in review",
+  "status": "closed",
   "intent": "6b4c8388eaef",
   "before": 46,
   "added": [
@@ -42,5 +42,7 @@
       "verdict": null
     }
   ],
-  "gate": "b9fe07c9aa"
+  "gate": "b9fe07c9aa",
+  "approved_by": "Evan Reisberg",
+  "approved_on": "2026-12-28"
 }

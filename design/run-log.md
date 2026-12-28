@@ -28,3 +28,4 @@
 - Evan: "Approve, fix those two and open the PR". Round 2 approved; round 3 is the two should-fixes.
 - Round 3: gate FAIL first (6 screens changed that weren't listed: the map shows behind desktop dialogs). Orchestrator's scoping mistake; 0 pixels changed inside the dialogs. Harness 1.2.1: a round can be widened only with a logged reason. Fifth harness fix (45 tests).
 - Verifier 5 on round 3: PASS b9fe07c9aa. One should-fix left: tight spot under 380px wide.
+- Evan: "Merge". PR #1 squash-merged as 37a6a08; live.
