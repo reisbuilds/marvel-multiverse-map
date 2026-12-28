@@ -1,5 +1,5 @@
 {
- "id": "3d0d84886f",
+ "id": "919bbcb10f",
  "result": "PASS",
  "rows": [
   {
@@ -576,19 +576,19 @@
    "level": "look",
    "check": "scope",
    "where": "guide@1440x900.png",
-   "what": "16.5% of pixels changed"
+   "what": "16.33% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "guide@390x844.png",
-   "what": "13.07% of pixels changed"
+   "what": "13.52% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "heroes@1440x900.png",
-   "what": "12.51% of pixels changed"
+   "what": "12.35% of pixels changed"
   },
   {
    "level": "look",
@@ -600,31 +600,31 @@
    "level": "look",
    "check": "scope",
    "where": "home-dark@1440x900.png",
-   "what": "23.33% of pixels changed"
+   "what": "23.23% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "home-dark@390x844.png",
-   "what": "37.88% of pixels changed"
+   "what": "37.55% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "home@1440x900.png",
-   "what": "52.05% of pixels changed"
+   "what": "51.98% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "home@390x844.png",
-   "what": "55.42% of pixels changed"
+   "what": "55.18% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "nomatch@1440x900.png",
-   "what": "12.51% of pixels changed"
+   "what": "12.35% of pixels changed"
   },
   {
    "level": "look",
@@ -636,7 +636,7 @@
    "level": "look",
    "check": "scope",
    "where": "search@1440x900.png",
-   "what": "15.67% of pixels changed"
+   "what": "15.51% of pixels changed"
   },
   {
    "level": "look",
@@ -648,7 +648,7 @@
    "level": "look",
    "check": "scope",
    "where": "seen-dark@1440x900.png",
-   "what": "12.66% of pixels changed"
+   "what": "12.49% of pixels changed"
   },
   {
    "level": "look",
@@ -660,7 +660,7 @@
    "level": "look",
    "check": "scope",
    "where": "seen@1440x900.png",
-   "what": "12.51% of pixels changed"
+   "what": "12.35% of pixels changed"
   },
   {
    "level": "look",
@@ -672,25 +672,25 @@
    "level": "look",
    "check": "scope",
    "where": "stop-dark@1440x900.png",
-   "what": "23.56% of pixels changed"
+   "what": "23.54% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "stop-dark@390x844.png",
-   "what": "54.1% of pixels changed"
+   "what": "54.02% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "stop@1440x900.png",
-   "what": "59.15% of pixels changed"
+   "what": "59.18% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "stop@390x844.png",
-   "what": "62.91% of pixels changed"
+   "what": "62.94% of pixels changed"
   },
   {
    "level": "look",
@@ -708,13 +708,13 @@
    "level": "look",
    "check": "scope",
    "where": "universe@1440x900.png",
-   "what": "45.19% of pixels changed"
+   "what": "45.18% of pixels changed"
   },
   {
    "level": "look",
    "check": "scope",
    "where": "universe@390x844.png",
-   "what": "46.65% of pixels changed"
+   "what": "46.48% of pixels changed"
   },
   {
    "level": "pass",

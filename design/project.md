@@ -32,6 +32,7 @@ So we don't re-propose them. One line each: date, what was decided or rejected, 
 - 2026-12-28: round 1, Evan Reisberg chose B: Fold the map. "B: Fold the map" Not chosen: A: Plan a route (recommended), C: Ride one line.
 
 - 2026-12-28: the phone fold was too dense. Offered: show less, let it scroll, or start with the big picture. Evan chose "Show less".
+- 2026-12-28: both fix rounds were used and the third Verifier found one bug left. Evan allowed one more round: "Fix it and the small stuff".
 
 ## Standing preferences
 What holds for every round of this project.

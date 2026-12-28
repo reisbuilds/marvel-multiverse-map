@@ -1,6 +1,6 @@
 # Gate: PASS
 
-Gate ID: 3d0d84886f · round 2 · light · 2026-12-28
+Gate ID: 919bbcb10f · round 2 · light · 2026-12-28
 
 ## Look at these by eye (54)
 
@@ -36,30 +36,30 @@ Gate ID: 3d0d84886f · round 2 · light · 2026-12-28
 | contrast | fold-open-dark@390x844 | 2 piece(s) of text over a photo, gradient or shape; judge by eye |
 | scope | everything@1440x900.png | 9.06% of pixels changed |
 | scope | everything@390x844.png | 15.87% of pixels changed |
-| scope | guide@1440x900.png | 16.5% of pixels changed |
-| scope | guide@390x844.png | 13.07% of pixels changed |
-| scope | heroes@1440x900.png | 12.51% of pixels changed |
+| scope | guide@1440x900.png | 16.33% of pixels changed |
+| scope | guide@390x844.png | 13.52% of pixels changed |
+| scope | heroes@1440x900.png | 12.35% of pixels changed |
 | scope | heroes@390x844.png | 1.38% of pixels changed |
-| scope | home-dark@1440x900.png | 23.33% of pixels changed |
-| scope | home-dark@390x844.png | 37.88% of pixels changed |
-| scope | home@1440x900.png | 52.05% of pixels changed |
-| scope | home@390x844.png | 55.42% of pixels changed |
-| scope | nomatch@1440x900.png | 12.51% of pixels changed |
+| scope | home-dark@1440x900.png | 23.23% of pixels changed |
+| scope | home-dark@390x844.png | 37.55% of pixels changed |
+| scope | home@1440x900.png | 51.98% of pixels changed |
+| scope | home@390x844.png | 55.18% of pixels changed |
+| scope | nomatch@1440x900.png | 12.35% of pixels changed |
 | scope | nomatch@390x844.png | 1.38% of pixels changed |
-| scope | search@1440x900.png | 15.67% of pixels changed |
+| scope | search@1440x900.png | 15.51% of pixels changed |
 | scope | search@390x844.png | 14.58% of pixels changed |
-| scope | seen-dark@1440x900.png | 12.66% of pixels changed |
+| scope | seen-dark@1440x900.png | 12.49% of pixels changed |
 | scope | seen-dark@390x844.png | 1.38% of pixels changed |
-| scope | seen@1440x900.png | 12.51% of pixels changed |
+| scope | seen@1440x900.png | 12.35% of pixels changed |
 | scope | seen@390x844.png | 1.38% of pixels changed |
-| scope | stop-dark@1440x900.png | 23.56% of pixels changed |
-| scope | stop-dark@390x844.png | 54.1% of pixels changed |
-| scope | stop@1440x900.png | 59.15% of pixels changed |
-| scope | stop@390x844.png | 62.91% of pixels changed |
+| scope | stop-dark@1440x900.png | 23.54% of pixels changed |
+| scope | stop-dark@390x844.png | 54.02% of pixels changed |
+| scope | stop@1440x900.png | 59.18% of pixels changed |
+| scope | stop@390x844.png | 62.94% of pixels changed |
 | scope | tracking@1440x900.png | 6.02% of pixels changed |
 | scope | tracking@390x844.png | 9.45% of pixels changed |
-| scope | universe@1440x900.png | 45.19% of pixels changed |
-| scope | universe@390x844.png | 46.65% of pixels changed |
+| scope | universe@1440x900.png | 45.18% of pixels changed |
+| scope | universe@390x844.png | 46.48% of pixels changed |
 
 ## Passed (88)
 
