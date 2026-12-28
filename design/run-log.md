@@ -14,7 +14,7 @@
 - Verifier 1 (~12 min, fresh, never saw maker notes): FAIL. Gate passed, but: (1) "59 universes that touch no other / no title here crosses" is false by the page's own notes (animated Spider-Man shows meet Spider-people from other realities); (2) Loki shows 2 side branches on phone, data has 3. Also a false crossing: two dashed lines line up and read as one.
 - Same 4 phone tasks, old vs new (scripted, emulated touch, not people): where universes touch 3 of 16 in view -> all 16, 0 taps; far end of a crossing 9 drags (or 2 taps + scroll) -> 1 tap; find a universe better in search, worse in panel; follow a hero same; what next same.
 - Fix loop 1 (~10 min): 2 must + 6 should fixed, gate PASS d13cdc43f0.
-- Evan, shown the fixed version (gate PASS): "It is definitely too dense on a phone. I like the changes but very dense". No measured check caught it; Maker and Verifier 1 had both flagged it as a note. Logged with the new add command.
+- Evan, shown the fixed version (gate PASS): "It is definitely too dense on a phone. I like the changes but very dense". No measured check caught it; Maker and Verifier 1 had both called it dense without failing it, and the orchestrator asked Evan directly whether it was too dense, because no check could settle it. Logged with the new add command.
 - Verifier 2 (~10 min, fresh): FAIL on 1 new must-fix the gate and Verifier 1 both missed: opening a universe on the fold lights other universes' crossings, 9 of 16. All 8 earlier findings: 7 fixed, 1 partly (short windows, accepted).
 - The two Verifiers measured the old "far end of a crossing" differently: 9 drags vs 14. Drag length isn't standard. Quote "2 taps and a scroll" vs "1 tap", or "9 to 14 drags".
 - Evan picked "Show less" for density.
